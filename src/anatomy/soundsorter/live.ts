@@ -140,7 +140,7 @@ function readoutAt(t: number, reading: number, score: Score): string {
   const heard = READINGS[reading].heard;
   switch (phase) {
     case "recording":
-      return `${reading + 1} of ${READINGS.length} · “${READINGS[reading].said}”`;
+      return `${reading + 1} of ${READINGS.length}   “${READINGS[reading].said}”`;
     case "sending":
       return "sending 16 kHz audio";
     case "listening":
@@ -151,11 +151,11 @@ function readoutAt(t: number, reading: number, score: Score): string {
       if (t < TIMES.arrive[0]) return "lining up the sounds";
       const box = BOXES[i];
       const word = WORDS[box.word].text;
-      return heard[i] === box.ipa ? `${word} · sound ${box.index + 1} fits` : `${word} · ${heard[i]} for ${box.ipa} · stuck`;
+      return heard[i] === box.ipa ? `${word}   sound ${box.index + 1} fits` : `${word}   ${heard[i]} for ${box.ipa}   stuck`;
     }
     case "judging": {
       const flagged = score.words.find((word) => word.clear);
-      if (flagged) return `${flagged.text} · ${flagged.errors} of ${flagged.total} sounds wrong`;
+      if (flagged) return `${flagged.text}   ${flagged.errors} of ${flagged.total} sounds wrong`;
       return `${score.errors} of ${BOXES.length} sounds wrong`;
     }
     case "returning":

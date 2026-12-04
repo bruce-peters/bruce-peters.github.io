@@ -1,4 +1,4 @@
-import { forwardRef } from 'react'
+import { forwardRef, memo } from 'react'
 import { PROJECTS } from '../data/projects.js'
 import Hero from './Hero.jsx'
 import ProjectCard from './ProjectCard.jsx'
@@ -66,9 +66,6 @@ const ProjectSection = forwardRef(function ProjectSection(
 function NarrativeBlock({ project }) {
   return (
     <div className="text-center max-w-[640px] select-none">
-      <p className="font-mono text-[11px] tracking-[0.2em] uppercase text-accent m-0 mb-4">
-        // the archive
-      </p>
       <h2 className="font-display font-extrabold text-[clamp(36px,6vw,72px)] m-0 mb-4 leading-[1.0] tracking-[-0.02em] text-fg">
         {project.title}
       </h2>
@@ -93,4 +90,7 @@ function NarrativeBlock({ project }) {
   )
 }
 
-export default ProjectSection
+// Memoized: a change of active project re-renders App (for the dot rail), and
+// without this every section, anatomy figure and graph tile re-rendered with
+// it, which stalled the frame the rail marker starts moving on.
+export default memo(ProjectSection)

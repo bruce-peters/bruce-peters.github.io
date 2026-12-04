@@ -113,10 +113,10 @@ export default function RobotSimFigure({ readout }) {
       writeText(line1, `> ${c.target}`)
       const text =
         st.mode === 'SIM'
-          ? `sim · ${c.target} · ${c.e.toFixed(1)} in · ${Math.round(c.th)}° · ${c.v.toFixed(1)} m/s`
+          ? `sim   ${c.target}   ${c.e.toFixed(1)} in   ${Math.round(c.th)}°   ${c.v.toFixed(1)} m/s`
           : st.mode === 'REPLAY'
-            ? `replay · ${c.target} · read from the match log`
-            : `real · ${c.target} · wired to the robot`
+            ? `replay   ${c.target}   read from the match log`
+            : `real   ${c.target}   wired to the robot`
       if (readout.current && readout.current.textContent !== text) readout.current.textContent = text
     }
 

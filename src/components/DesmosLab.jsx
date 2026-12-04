@@ -1,8 +1,9 @@
 import { useCallback, useState } from 'react'
 import { DESMOS_GRAPHS } from '../data/desmos.js'
 import useInView from '../hooks/useInView.js'
-import { play } from '../lib/audio.js'
 import DesmosModal from './DesmosModal.jsx'
+import FormulaStrip from './FormulaStrip.jsx'
+import DESMOS_STRIPS from '../data/desmos-strip.json'
 
 // The "desmos lab" node: header plus a grid of graph tiles. The featured graph
 // (Neural Net) takes a 2×2 block, which fills the grid exactly at 3 columns
@@ -15,7 +16,7 @@ export default function DesmosLab({ project }) {
     window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
   const shown = inView || reduce
 
-  const open = useCallback((slug) => { play('tick'); setOpenSlug(slug) }, [])
+  const open = useCallback((slug) => setOpenSlug(slug), [])
   const close = useCallback(() => setOpenSlug(null), [])
   const openGraph = DESMOS_GRAPHS.find(g => g.slug === openSlug) ?? null
 
@@ -31,9 +32,6 @@ export default function DesmosLab({ project }) {
         }}
       >
         <div className="max-w-[600px]">
-          <p className="font-mono text-[11px] tracking-[0.2em] uppercase text-accent m-0 mb-3">
-            // desmos lab · work {project.index}
-          </p>
           <h2 className="font-display font-extrabold text-[clamp(32px,4.6vw,56px)] m-0 mb-3 leading-[1.0] tracking-[-0.02em] text-fg">
             {project.title}
           </h2>
@@ -80,8 +78,16 @@ export default function DesmosLab({ project }) {
   )
 }
 
+// 8266 → "8.3k", 278930 → "279k"
+function fmtChars(n) {
+  if (n < 1000) return String(n)
+  const k = n / 1000
+  return `${k < 100 ? k.toFixed(1).replace(/\.0$/, '') : Math.round(k)}k`
+}
+
 function GraphTile({ graph, onOpen, style }) {
   const featured = graph.featured
+  const latex = DESMOS_STRIPS[graph.id]
 
   return (
     <button
@@ -119,9 +125,17 @@ function GraphTile({ graph, onOpen, style }) {
             {graph.blurb}
           </p>
         )}
-        <div className={`font-mono tracking-[0.14em] uppercase text-dim2 ${featured ? 'text-[10px] mt-3' : 'text-[9.5px] mt-1'}`}>
-          {graph.tag}
-        </div>
+        {/* The graph's real formulas, scrolling, and how much math it holds */}
+        {latex && (
+          <>
+            <div className={featured ? 'mt-3' : 'mt-2'}>
+              <FormulaStrip formulas={latex.strip} />
+            </div>
+            <div className="font-mono text-[11px] text-dim2 mt-1.5 whitespace-pre">
+              {`${latex.expressions} expressions   ${fmtChars(latex.chars)} chars`}
+            </div>
+          </>
+        )}
       </div>
     </button>
   )

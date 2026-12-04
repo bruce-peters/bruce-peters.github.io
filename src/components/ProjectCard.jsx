@@ -1,6 +1,6 @@
 import useInView from '../hooks/useInView.js'
-import useMagnetic from '../hooks/useMagnetic.js'
-import { chipDot } from '../utils/chipColors.js'
+import TechLogo from './TechLogo.jsx'
+import { siGithub } from 'simple-icons'
 import ScreenshotGallery from './ScreenshotGallery.jsx'
 import AnatomyPlate from './AnatomyPlate.jsx'
 
@@ -8,9 +8,7 @@ import AnatomyPlate from './AnatomyPlate.jsx'
 // the fixed 3D background; the background frames the matching project as it scrolls in.
 export default function ProjectCard({ project, side, onExternalLink }) {
   if (!project) return null
-  const kicker = project.isAbout ? 'about' : `work ${project.index}`
   const [ref, inView] = useInView()
-  const ctaRef = useMagnetic(0.25)
   const reduce =
     typeof window !== 'undefined' &&
     window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
@@ -38,12 +36,6 @@ export default function ProjectCard({ project, side, onExternalLink }) {
         willChange: 'opacity, transform',
       }}
     >
-      {/* colored top bar — ties the card to the phoneme accent */}
-      <span
-        className="absolute top-0 left-0 right-0 h-[3px]"
-        style={{ background: '#57d36a', boxShadow: '0 0 16px rgba(87,211,106,0.5)' }}
-      />
-
       {/* Anatomy banner: a live figure of how the project works */}
       {project.anatomy && (
         <div className="-mx-7 -mt-6 mb-4 overflow-hidden border-b border-line">
@@ -67,22 +59,15 @@ export default function ProjectCard({ project, side, onExternalLink }) {
         </div>
       )}
 
-      {/* Kicker — index and year share a tight baseline row; the label gets its
-          own line below so a long one can't wrap around the floating year. */}
-      <div className="font-mono mb-3">
-        <div className="flex justify-between items-baseline gap-3">
-          <span className="text-[11px] tracking-[0.2em] uppercase text-accent">
-            // {kicker}
-          </span>
-          {project.year && (
-            <span className="text-[11px] tracking-[0.2em] uppercase text-dim2 whitespace-nowrap">
-              {project.year}
-            </span>
-          )}
-        </div>
-        <div className="mt-1.5 text-[11px] tracking-[0.2em] uppercase text-dim leading-[1.5]">
-          {project.label}
-        </div>
+      {/* Kicker — role on the left, year on the right, quiet lowercase mono.
+          `kicker` says only what the title under it doesn't (the role); the
+          longer `label` stays for the dot rail and the resume view. Archive
+          cards skip it: every one would just say "archive". */}
+      <div className="font-mono mb-3 flex justify-between items-baseline gap-3 text-[11px] tracking-[0.04em] leading-[1.5]">
+        <span className="min-w-0 text-dim">{project.isArchive ? '' : (project.kicker ?? project.label)}</span>
+        {project.year && (
+          <span className="text-dim2 whitespace-nowrap lowercase">{project.year}</span>
+        )}
       </div>
 
       {/* Title */}
@@ -95,15 +80,15 @@ export default function ProjectCard({ project, side, onExternalLink }) {
         {project.desc}
       </p>
 
-      {/* Tech chips — pill + colored dot ties tech to a phoneme */}
+      {/* Tech stack — a bare row: logo (or phoneme dot) + lowercase name, no pill */}
       {project.tags?.length > 0 && (
-        <div className="flex flex-wrap gap-1.5 mb-4 last:mb-0">
+        <div className="flex flex-wrap gap-x-4 gap-y-2 mb-4 last:mb-0">
           {project.tags.map(t => (
             <span
               key={t}
-              className="inline-flex items-center gap-1.5 font-mono text-[10px] tracking-[0.12em] uppercase text-dim border border-line rounded-full px-2 py-1"
+              className="inline-flex items-center gap-1.5 font-mono text-[11px] lowercase text-dim"
             >
-              <span className={`inline-block w-1.5 h-1.5 rounded-full ${chipDot(t)}`} />
+              <TechLogo label={t} />
               {t}
             </span>
           ))}
@@ -124,7 +109,7 @@ export default function ProjectCard({ project, side, onExternalLink }) {
               >
                 {val}
               </div>
-              <div className="font-mono text-[10px] tracking-[0.1em] uppercase text-dim2 mt-2">
+              <div className="font-mono text-[11px] text-dim2 mt-2">
                 {lbl}
               </div>
             </div>
@@ -138,7 +123,6 @@ export default function ProjectCard({ project, side, onExternalLink }) {
         <div className="flex items-center gap-3 flex-wrap">
           {project.cta && (
             <button
-              ref={ctaRef}
               onClick={() => onExternalLink?.(project.cta.href)}
               className="inline-flex items-center gap-2 font-mono font-bold text-[13px] tracking-[0.02em] text-bg bg-accent rounded-full px-[22px] py-2.5 transition-shadow duration-200 hover:shadow-[0_0_0_1px_rgba(87,211,106,0.4),0_8px_32px_rgba(87,211,106,0.35)] border-0 cursor-pointer after:content-['→']"
             >
@@ -150,6 +134,9 @@ export default function ProjectCard({ project, side, onExternalLink }) {
               onClick={() => onExternalLink?.(project.repo)}
               className="inline-flex items-center gap-2 font-mono font-bold text-[13px] tracking-[0.02em] text-cream bg-transparent border border-line rounded-full px-[22px] py-2.5 transition-all duration-200 hover:-translate-y-px hover:border-accent hover:text-accent cursor-pointer"
             >
+              <svg viewBox="0 0 24 24" className="w-3.5 h-3.5 shrink-0" fill="currentColor" aria-hidden="true">
+                <path d={siGithub.path} />
+              </svg>
               GitHub
             </button>
           )}

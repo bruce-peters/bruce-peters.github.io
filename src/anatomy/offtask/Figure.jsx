@@ -91,8 +91,8 @@ export default function OffTaskFigure({ readout }) {
       slot.pointer.current.innerHTML = switchPointer(st.switch)
       const c = CONTEXTS[st.context]
       const text = st.hover
-        ? `${st.hover === 'back' ? 'image model + head' : '96 hand-built features'} · ${fmt(MODELS[LINE_MODEL[st.hover]].scores[st.context])}`
-        : `${c.name} · ${fmt(MODELS[0].scores[st.context])} vs ${fmt(MODELS[1].scores[st.context])}`
+        ? `${st.hover === 'back' ? 'image model + head' : '96 hand-built features'}   ${fmt(MODELS[LINE_MODEL[st.hover]].scores[st.context])}`
+        : `${c.name}   ${fmt(MODELS[0].scores[st.context])} vs ${fmt(MODELS[1].scores[st.context])}`
       if (readout.current && readout.current.textContent !== text) readout.current.textContent = text
     }
 

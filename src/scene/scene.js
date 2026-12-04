@@ -153,9 +153,9 @@ export function initScene(container, onProjectChange, onLoad) {
   const roboticsP  = PROJECTS.find(p => p.id === 'robotics')
   const robot2025P = PROJECTS.find(p => p.id === 'robot2025')
   const simP       = PROJECTS.find(p => p.id === 'sim')
-  const scoutingP  = PROJECTS.find(p => p.id === 'scouting')
   const readerP    = PROJECTS.find(p => p.id === 'reader')
   const researchP  = PROJECTS.find(p => p.id === 'bu-research')
+  const autoscoutP = PROJECTS.find(p => p.id === 'autoscout')
 
   // Helper: add a slim project card if one was built (skipped when imageless)
   function addCard(p, opts) {
@@ -168,20 +168,40 @@ export function initScene(container, onProjectChange, onLoad) {
   // FRC card — right side of arena, face pointing left toward arena (-X)
   addCard(roboticsP, { rotY: roboticsP.cardRotY ?? -Math.PI / 2 })
 
-  // 2025 robot card — same layout as main robotics card, positioned next to the 2025 field
-  addCard(robot2025P, { rotY: robot2025P.cardRotY ?? -Math.PI / 2 })
+  // 2025 robot card — the Worlds clip; pos and rotation come from projects.js
+  addCard(robot2025P, {
+    pos: robot2025P.cardPos,
+    rotY: robot2025P.cardRotY ?? -Math.PI / 2,
+    rotX: robot2025P.cardRotX,
+  })
 
   // Sim card — left side of arena, face pointing right toward arena (+X)
   addCard(simP, { rotY: simP.cardRotY ?? Math.PI / 2 })
 
-  // Scouting card
-  addCard(scoutingP, { rotY: scoutingP.cardRotY ?? 0 })
-
   // Reader (Word Wiz AI) card — pos and rotY come from projects.js data
-  addCard(readerP, { rotY: readerP.cardRotY ?? 0 })
+  addCard(readerP, { pos: readerP.cardPos, rotY: readerP.cardRotY ?? 0 })
 
   // Off-task detection card — the paper's t-SNE, floating above the Word Wiz demo
   addCard(researchP, { rotY: researchP.cardRotY ?? 0 })
+
+  // Auto-scout card — plays an annotated match clip, floating over the 2026
+  // field. The clip only plays while the camera is near this node.
+  if (autoscoutP) {
+    addCard(autoscoutP, {
+      pos: autoscoutP.cardPos,
+      rotY: autoscoutP.cardRotY ?? 0,
+      rotX: autoscoutP.cardRotX ?? 0,
+    })
+  }
+
+  // Optional per-card scale (`cardScale` in projects.js).
+  PROJECTS.forEach(p => { if (p.cardScale) cardGroups.get(p.id)?.scale.setScalar(p.cardScale) })
+
+  // Cards with a `video` play it only while the camera is near their node.
+  PROJECTS.forEach((p, idx) => {
+    if (!p.video) return
+    allUpdaters.push(() => cardGroups.get(p.id)?.userData.setPlaying?.(Math.abs(scroll - idx) < 0.8))
+  })
 
   // Archive corridor — floor-disc gate + git commit graph. Each archive work is
   // a commit node; the node for the project the camera is parked on lights up,

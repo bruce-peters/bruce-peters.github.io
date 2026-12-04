@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
 import { Plus } from 'lucide-react'
-import SoundToggle from './SoundToggle.jsx'
 
 const LINK_CLASS = "inline-block no-underline text-fg text-[11px] tracking-[0.18em] py-1.5 border-b border-transparent hover:text-accent hover:border-accent transition-colors duration-200 bg-transparent border-0 cursor-pointer font-[family-name:inherit] uppercase p-0 leading-none"
 
@@ -79,8 +78,6 @@ export default function NavBlock({ onExternalLink, onToggleResume, resumeMode })
           </li>
         ))}
       </ul>
-
-      <SoundToggle />
 
       <button
         ref={menuButtonRef}

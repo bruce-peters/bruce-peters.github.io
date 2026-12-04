@@ -1,0 +1,122 @@
+{
+  "ieebmdwnna": {
+    "expressions": 74,
+    "chars": 278930,
+    "strip": [
+      "a_{ddlayer}\\left(n\\right)=\\left\\{l_{sizes}.\\operatorname{count}=0:l_{sizes}\\to\\left[n\\right],\\left(l_{sizes}\\to\\operatorname{join}\\left(l_{sizes},\\left[n\\right]\\right),w_{eights}\\to\\operatorname{join}\\left(w_{eights},n_{ewweights}\\left(n\\right)\\right),b_{iases}\\to\\operatorname{join}\\left(b_{iases},n_{ewbiases}\\left(n\\right)\\right)\\right)\\right\\},v_{alues}\\to\\left[0\\operatorname{for}i=\\left[1...n_{umnodes}\\right]\\right]",
+      "l_{astlayerrange}\\left(\\right)=\\left[\\left(\\sum_{n=1}^{l_{sizes}.\\operatorname{count}-1}l_{sizes}\\left[n\\right]\\right)...\\left(\\sum_{n=1}^{l_{sizes}.\\operatorname{count}}l_{sizes}\\left[n\\right]\\right)-1\\right]",
+      "m_{ultiplyenumerate}\\left(L,n\\right)=\\left\\{n=0:\\left[\\right],\\operatorname{join}\\left(\\left[\\left(i,n\\right)\\operatorname{for}i=L\\right],m_{ultiplyenumerate}\\left(L,n-1\\right)\\right)\\right\\}",
+      "n_{ewweights}\\left(n\\right)=\\left[\\left(i.x,i.y-1+n_{umnodes},\\operatorname{random}\\left(\\right)\\cdot2-1\\right)\\operatorname{for}i=m_{ultiplyenumerate}\\left(l_{astlayerrange}\\left(\\right),n\\right)\\right]"
+    ]
+  },
+  "sqdgvulzzs": {
+    "expressions": 58,
+    "chars": 8266,
+    "strip": [
+      "p_{ixelblocked}\\left(i,d_{irection}\\right)=\\left\\{o_{utofbounds}\\left(p_{ixels}\\left[i\\right]+d_{irection}\\right)=1:1,\\max\\left(\\left[\\left\\{i_{nlist}\\left(j,a_{ctiveindexes}\\right)=1:0,\\left\\{\\operatorname{distance}\\left(p_{ixels}\\left[i\\right]+d_{irection},p_{ixels}\\left[j\\right]\\right)\\le.4:1,0\\right\\}\\right\\}\\operatorname{for}j=\\left[1...p_{ixels}.\\operatorname{length}\\right]\\right]\\right)\\right\\}",
+      "d_{rawcell}\\left(P\\right)=d_{rawrect}\\left(P,\\left(P.x+1,P.y+1\\right)\\right)",
+      "d_{rawrect}\\left(P_{1},P_{2}\\right)=\\operatorname{polygon}\\left(P_{1},\\left(P_{1}.x,P_{2}.y\\right),P_{2},\\left(P_{2}.x,P_{1}.y\\right)\\right)",
+      "r_{esetpixels}\\left(\\right)=p_{ixels}\\to\\left[\\left(1000,0\\right)\\right],a_{ctiveindexes}\\to\\left[\\right]"
+    ]
+  },
+  "7800e621f5": {
+    "expressions": 71,
+    "chars": 14864,
+    "strip": [
+      "C_{olors}=\\left[\\left\\{i_{nlist}\\left(i,p_{redatoragents}\\right)=1:\\operatorname{rgb}\\left(255,0,0\\right),\\operatorname{rgb}\\left(v_{ecttochannelval}\\left(\\frac{u_{nd}\\left(c_{alculateseperation}\\left(i\\right)\\right)}{50}\\right),v_{ecttochannelval}\\left(u_{nd}\\left(c_{alculatealignment}\\left(i\\right)\\right)\\right),v_{ecttochannelval}\\left(u_{nd}\\left(c_{alculatecohesion}\\left(i\\right)\\right)\\right)\\right)\\right\\}\\operatorname{for}i=\\left[1...a_{gentpositions}.\\operatorname{length}\\right]\\right]",
+      "d_{rawagent}\\left(a_{gentindex}\\right)=\\operatorname{polygon}\\left(r_{otpoint}\\left(\\left(0,.1\\right),a_{gentheadings}\\left[a_{gentindex}\\right]\\right)+a_{gentpositions}\\left[a_{gentindex}\\right],r_{otpoint}\\left(\\left(.2,0\\right),a_{gentheadings}\\left[a_{gentindex}\\right]\\right)+a_{gentpositions}\\left[a_{gentindex}\\right],r_{otpoint}\\left(\\left(0,-.1\\right),a_{gentheadings}\\left[a_{gentindex}\\right]\\right)+a_{gentpositions}\\left[a_{gentindex}\\right]\\right)",
+      "g_{enerateagentpositions}\\left(\\right)=a_{gentpositions}\\to\\left[\\left(\\operatorname{random}\\left(\\right)\\cdot8-4,\\operatorname{random}\\left(\\right)\\cdot8-4\\right)\\operatorname{for}i=\\left[1...n_{umagents}\\right]\\right]",
+      "r_{andomindex}\\left(s_{eed}\\right)=\\operatorname{floor}\\left(\\operatorname{random}\\left(1,s_{eed}\\right)\\left[1\\right]\\cdot a_{gentpositions}.\\operatorname{length}+1\\right)"
+    ]
+  },
+  "naape8wm9c": {
+    "expressions": 41,
+    "chars": 9774,
+    "strip": [
+      "s_{pringforces}\\left(i\\right)=s_{umarr}\\left(\\left[\\left\\{g_{etflippedattachments}\\left(\\right)\\left[j\\right].x=i:s_{pringforce}\\left(p_{oints}\\left[i\\right],\\left\\{g_{etflippedattachments}\\left(\\right)\\left[j\\right].y=0:A,\\left\\{g_{etflippedattachments}\\left(\\right)\\left[j\\right].y=-1:B,p_{oints}\\left[g_{etflippedattachments}\\left(\\right)\\left[j\\right].y\\right]\\right\\}\\right\\}\\right),\\left(0,0\\right)\\right\\}\\operatorname{for}j=\\left[1...g_{etflippedattachments}\\left(\\right).\\operatorname{count}\\right]\\right]\\right)",
+      "g_{etflippedattachments}\\left(\\right)=\\operatorname{join}\\left(a_{ttachments},\\left[\\left(p.y,p.x\\right)\\operatorname{for}p=a_{ttachments}\\right]\\right)",
+      "l_{ine}\\left(P_{1},P_{2}\\right)=\\frac{P_{2}.y-P_{1}.y}{P_{2}.x-P_{1}.x}\\left(x-P_{1}.x\\right)+P_{1}.y\\left\\{\\min\\left(P_{1}.x,P_{2}.x\\right)<x<\\max\\left(P_{1}.x,P_{2}.x\\right)\\right\\}",
+      "r_{emoveelementfromarray}\\left(A,i\\right)=\\operatorname{join}\\left(A\\left[1...i-1\\right],A\\left[\\left(i+1\\right)...A.\\operatorname{count}\\right]\\right)"
+    ]
+  },
+  "d812755892": {
+    "expressions": 20,
+    "chars": 21717,
+    "strip": [
+      "n_{eighbors}\\left(P\\right)=i_{spointactivated}\\left(\\left(P.x-1,P.y-1\\right)\\right)+i_{spointactivated}\\left(\\left(P.x,P.y-1\\right)\\right)+i_{spointactivated}\\left(\\left(P.x+1,P.y-1\\right)\\right)+i_{spointactivated}\\left(\\left(P.x-1,P.y\\right)\\right)+i_{spointactivated}\\left(\\left(P.x+1,P.y\\right)\\right)+i_{spointactivated}\\left(\\left(P.x-1,P.y+1\\right)\\right)+i_{spointactivated}\\left(\\left(P.x,P.y+1\\right)\\right)+i_{spointactivated}\\left(\\left(P.x+1,P.y+1\\right)\\right)",
+      "s_{quare}\\left(x,y\\right)=\\operatorname{polygon}\\left(\\left(x,y\\right),\\left(x+1,y\\right),\\left(x+1,y+1\\right),\\left(x,y+1\\right)\\right)",
+      "s_{etpoints}\\left(\\right)=x_{indecies}\\to\\left[\\operatorname{mod}\\left(i,p_{ointsw}\\right)\\operatorname{for}i=\\left[0...\\left(p_{ointsh}\\cdot p_{ointsw}-1\\right)\\right]\\right],y_{indecies}\\to\\left[\\operatorname{floor}\\left(\\frac{i}{p_{ointsw}}\\right)\\operatorname{for}i=\\left[0...\\left(p_{ointsh}\\cdot p_{ointsw}-1\\right)\\right]\\right],a_{ctivated}\\to\\left[0\\operatorname{for}i=\\left[1...p_{ointsw}\\cdot p_{ointsh}\\right]\\right]",
+      "s_{quareclicked}\\left(i_{ndex}\\right)=a_{ctivated}\\to\\left[\\left\\{i=i_{ndex}:\\left\\{a_{ctivated}\\left[i_{ndex}\\right]=1:0,1\\right\\},a_{ctivated}\\left[i\\right]\\right\\}\\operatorname{for}i=\\left[1...a_{ctivated}.\\operatorname{length}\\right]\\right]"
+    ]
+  },
+  "a2acfa5411": {
+    "expressions": 41,
+    "chars": 8830,
+    "strip": [
+      "u_{pdatelegs}\\left(\\right)=L_{egs}\\to\\left[u_{pdateleg}\\left(L_{egs}\\left[i\\right],T_{emp}\\left[\\operatorname{floor}\\left(\\frac{i+1}{2}\\right)\\right],a_{ngle}\\left(T_{emp}\\left[\\operatorname{floor}\\left(\\frac{i+1}{2}\\right)\\right],\\left\\{\\operatorname{floor}\\left(\\frac{i+1}{2}\\right)=1:H_{ead},T_{emp}\\left[\\operatorname{floor}\\left(\\frac{i-1}{2}\\right)\\right]\\right\\}\\right),\\left\\{\\operatorname{mod}\\left(i,2\\right)=0:\\frac{\\pi}{6},-\\frac{\\pi}{6}\\right\\}\\right)\\operatorname{for}i=\\left[1...L_{egs}.\\operatorname{length}\\right]\\right]",
+      "H_{eadequation}\\left(t\\right)=\\left(40\\cos\\left(.3t\\right),40\\sin\\left(.2t\\right)\\right)",
+      "u_{pdatehead}\\left(\\right)=\\left\\{c_{ontrolmode}=1:u_{pdateheadwithcontrol}\\left(\\right),u_{pdateheadtofollowtarget}\\left(\\right)\\right\\}",
+      "u_{pdateheadwithcontrol}\\left(\\right)=H_{ead}\\to H_{ead}+\\left\\{m_{agnitude}\\left(\\frac{d_{irectionpoint}}{1}\\right)=0:\\left(0,0\\right),\\left(\\min\\left(m_{agnitude}\\left(\\frac{d_{irectionpoint}}{10}\\right),s_{peed}\\right)\\cdot\\cos\\left(d_{irection}\\right),\\min\\left(m_{agnitude}\\left(\\frac{d_{irectionpoint}}{10}\\right),s_{peed}\\right)\\cdot\\sin\\left(d_{irection}\\right)\\right)\\right\\}"
+    ]
+  },
+  "zbc0s6jwna": {
+    "expressions": 47,
+    "chars": 6818,
+    "strip": [
+      "i_{dxoffarthestpointrecurse}\\left(L_{ist},o_{riglist},c_{urrenthighest}\\right)=\\left\\{L_{ist}.\\operatorname{length}=1:\\left\\{\\operatorname{distance}\\left(L_{ist}\\left[L_{ist}.\\operatorname{length}\\right],\\left(0,0\\right)\\right)>\\operatorname{distance}\\left(o_{riglist}\\left[c_{urrenthighest}\\right],\\left(0,0\\right)\\right):1,c_{urrenthighest}\\right\\},\\left\\{\\operatorname{distance}\\left(L_{ist}\\left[L_{ist}.\\operatorname{length}\\right],\\left(0,0\\right)\\right)>\\operatorname{distance}\\left(o_{riglist}\\left[c_{urrenthighest}\\right],\\left(0,0\\right)\\right):i_{dxoffarthestpointrecurse}\\left(L_{ist}\\left[1...L_{ist}.\\operatorname{length}-1\\right],o_{riglist},L_{ist}.\\operatorname{length}\\right),i_{dxoffarthestpointrecurse}\\left(L_{ist}\\left[1...L_{ist}.\\operatorname{length}-1\\right],o_{riglist},c_{urrenthighest}\\right)\\right\\}\\right\\}",
+      "r_{ectangle}\\left(x,y,w,h\\right)=\\operatorname{polygon}\\left(\\left(x,y\\right),\\left(x+w,y\\right),\\left(x+w,y+h\\right),\\left(x,y+h\\right)\\right)",
+      "c_{ubecollision}\\left(P_{os1},w_{1},h_{1},P_{os2},w_{2},h_{2}\\right)=\\left\\{P_{os1}.y-.5\\cdot h_{1}\\le P_{os2}.y+.5\\cdot h_{2}:\\left\\{P_{os1}.y+.5\\cdot h_{1}\\ge P_{os2}.y-.5\\cdot h_{2}:\\left\\{P_{os1}.x-.5\\cdot w_{1}\\le P_{os2}.x+.5\\cdot w_{2}:\\left\\{P_{os1}.x+.5\\cdot w_{1}\\ge P_{os2}.x-.5\\cdot w_{2}:1,0\\right\\},0\\right\\},0\\right\\},0\\right\\}",
+      "r_{esetpos}\\left(\\right)=c_{ubepos}\\to\\left(0,5\\right),v_{elocityvect}\\to\\left(0,5\\right)"
+    ]
+  },
+  "95b9787a40": {
+    "expressions": 76,
+    "chars": 6771,
+    "strip": [
+      "l_{etterindextolist}\\left(i\\right)=\\left\\{i=s:s_{pl},i=A:a_{l},i=B:b_{l},i=C:c_{l},i=D:d_{l},i=E:e_{l},i=F:f_{l},i=G:g_{l},i=H:h_{l},i=I:i_{l},i=J:j_{l},i=K:k_{l},i=L:l_{l},i=M:m_{l},i=N:n_{l},i=O:o_{l},i=P:p_{l},i=Q:q_{l},i=R:r_{l},i=S:s_{l},i=T:t_{l},i=U:u_{l},i=V:v_{l},i=W:w_{l},i=X:x_{l},i=Y:y_{l},i=Z:z_{l},\\left[\\right]\\right\\}",
+      "l_{ine}\\left(t,S,E\\right)=\\left(S.x+\\left(E.x-S.x\\right)t,S.y+\\left(E.y-S.y\\right)t\\right)",
+      "b_{ezier}\\left(t,X,Y,Z\\right)=l_{ine}\\left(t,l_{ine}\\left(t,X,Y\\right),l_{ine}\\left(t,Y,Z\\right)\\right)",
+      "c_{ubicbezier}\\left(t,L_{1s},L_{1e},L_{2s},L_{2e}\\right)=l_{ine}\\left(t,b_{ezier}\\left(t,L_{1s},L_{1e},L_{2e}\\right),b_{ezier}\\left(\\left(1-t\\right),L_{2s},L_{2e},L_{1e}\\right)\\right)"
+    ]
+  },
+  "b06ea07a65": {
+    "expressions": 26,
+    "chars": 1284,
+    "strip": [
+      "f\\left(x\\right)=\\sum_{n=1}^{\\operatorname{count}\\left(A\\right)}\\left(A\\left[n\\right]\\sin\\left(B\\left[n\\right]x+C\\left[n\\right]t\\right)\\right)",
+      "f_{avgslope}\\left(x\\right)=\\frac{1}{2c}\\int_{x-c}^{x+c}f'\\left(a\\right)da",
+      "f_{avgh}\\left(x\\right)=\\frac{1}{2c}\\int_{x-c}^{x+c}f\\left(a\\right)da",
+      "c_{hangeboat}\\left(\\right)=b_{reference}\\to b_{reference}-f_{avgslope}\\left(b_{reference}\\right)\\cdot b_{change}"
+    ]
+  },
+  "2f8a157044": {
+    "expressions": 44,
+    "chars": 3968,
+    "strip": [
+      "r_{otate}\\left(n,x,y\\right)=w_{avepart}\\left(n,x\\cos\\left(a_{nglerads}\\left(n\\right)\\right)-y\\sin\\left(a_{nglerads}\\left(n\\right)\\right),x\\cos\\left(a_{nglerads}\\left(n\\right)\\right)+y\\sin\\left(a_{nglerads}\\left(n\\right)\\right)\\right)",
+      "f\\left(x,y\\right)=\\sum_{n=1}^{\\operatorname{count}\\left(s_{ize}\\right)}r_{otate}\\left(n,x,y\\right)+w_{aveheight}",
+      "w_{avepart}\\left(n,x,y\\right)=s_{ize}\\left[n\\right]\\sin\\left(f_{requency}\\left[n\\right]\\cdot\\left(x+t\\cdot s_{peed}\\left[n\\right]\\right)\\right)",
+      "a_{nglerads}\\left(n\\right)=\\frac{a_{ngle}\\left[n\\right]\\pi}{180}"
+    ]
+  },
+  "ovidttqzxy": {
+    "expressions": 36,
+    "chars": 4615,
+    "strip": [
+      "d_{rawx}\\left(P\\right)=\\operatorname{polygon}\\left(a_{ddpointtolist}\\left(P,\\left[\\left(0,.1\\right),\\left(.3,.4\\right),\\left(.4,.3\\right),\\left(.1,0\\right),\\left(.4,-.3\\right),\\left(.3,-.4\\right),\\left(0,-.1\\right),\\left(-.3,-.4\\right),\\left(-.4,-.3\\right),\\left(-.1,0\\right),\\left(-.4,.3\\right),\\left(-.3,.4\\right)\\right]\\right)\\right)",
+      "s_{pawnboard}\\left(\\right)=b_{oard}\\to\\left[0\\operatorname{for}i=\\left[1...9\\right]\\right]",
+      "d_{rawboard}\\left(\\right)=\\left[\\left\\{b_{oard}\\left[i\\right]=1:d_{rawo}\\left(i_{dxtopoint}\\left(i\\right)\\right),\\left\\{b_{oard}\\left[i\\right]=2:d_{rawx}\\left(i_{dxtopoint}\\left(i\\right)\\right),d_{rawnothing}\\left(\\right)\\right\\}\\right\\}\\operatorname{for}i=\\left[1...b_{oard}.\\operatorname{count}\\right]\\right]",
+      "i_{dxtopoint}\\left(i\\right)=\\left(\\operatorname{mod}\\left(i-1,3\\right),-\\operatorname{floor}\\left(\\frac{i-1}{3}\\right)\\right)+\\left(-1,1\\right)"
+    ]
+  },
+  "w9he7vjnfs": {
+    "expressions": 35,
+    "chars": 3157,
+    "strip": [
+      "r_{left}\\left(L,P,i,m_{axangle},m_{axindex}\\right)=\\left\\{i>L.\\operatorname{count}:m_{axindex},r_{lcache}\\left(\\operatorname{mod}\\left(a_{nglebtwn}\\left(P-L\\left[i\\right],P-c_{enterpoint}\\left(p_{oints}\\right)\\right)+\\pi,2\\pi\\right),L,P,i,m_{axangle},m_{axindex}\\right)\\right\\}",
+      "c_{ontrolablepoints}\\left(\\right)=\\left\\{r_{andom}=0:\\left[A,B,C,D,E,F,G\\right],g_{enrand}\\left(\\right)\\right\\}",
+      "g_{enrand}\\left(\\right)=\\left[\\left(\\operatorname{random}\\left(1,s_{eed}\\right)\\left[1\\right]\\cdot r_{spread},\\operatorname{random}\\left(1,s_{eed}\\right)\\left[1\\right]\\cdot r_{spread}\\right)\\operatorname{for}i=\\left[1...r_{size}\\right]\\right]",
+      "l_{ine}\\left(P_{1},P_{2}\\right)=\\frac{\\left(P_{1}.y-P_{2}.y\\right)}{P_{1}.x-P_{2}.x}\\left(x-P_{1}.x\\right)+P_{1}.y\\left\\{\\min\\left(P_{1}.x,P_{2}.x\\right)<x<\\max\\left(P_{1}.x,P_{2}.x\\right)\\right\\}"
+    ]
+  }
+}

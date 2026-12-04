@@ -220,9 +220,8 @@
   color: #6f6b62;
   white-space: nowrap;
 }
-.bp-anatomy-labels [data-corner='title'] { top: 14px; left: 16px; color: #9a958b; }
-.bp-anatomy-labels [data-corner='hint'] { top: 14px; right: 16px; letter-spacing: 0.14em; }
 .bp-anatomy-labels [data-corner='readout'] {
+  white-space: pre; /* readout fields are spaced apart, not dotted */
   bottom: 9px;
   left: 12px;
   padding: 3px 6px;

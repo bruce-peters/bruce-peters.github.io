@@ -179,10 +179,10 @@ export default function ScoutingFigure({ readout }) {
       const queued = DESKS.filter((_, i) => st.state[i] === 'queued').map((d) => d.name)
       const text =
         st.mode === 'paged'
-          ? `q${st.match} · scouts paged`
+          ? `q${st.match}   scouts paged`
           : st.mode === 'match'
-            ? `q${st.match} · ${st.t >= 20 && st.held < AUTO_HOLD ? 'auto ends' : phaseAt(st.t)} · ${clockText(st.t)}`
-            : `q${st.match} · ${landed} of 8 in${queued.length ? ` · ${queued.join(', ')} queued` : ''}`
+            ? `q${st.match}   ${st.t >= 20 && st.held < AUTO_HOLD ? 'auto ends' : phaseAt(st.t)}   ${clockText(st.t)}`
+            : `q${st.match}   ${landed} of 8 in${queued.length ? `   ${queued.join(', ')} queued` : ''}`
       if (readout.current && readout.current.textContent !== text) readout.current.textContent = text
     }
 

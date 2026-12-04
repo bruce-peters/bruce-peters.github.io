@@ -3,13 +3,10 @@ import { createGLTFLoader } from "./gltf.js";
 import {
   PROJECTS,
   SCREENSHOT_PANES,
-  ABOUT_HIGHLIGHTS,
 } from "../data/projects.js";
 import {
   wordPillTexture,
   phonemeCardTexture,
-  recordingPillTexture,
-  statusPillTexture,
   projectCardTexture,
   updateProjectCardWithImage,
   makeFloatingCard,
@@ -66,227 +63,8 @@ export function makeStars() {
 }
 
 
-export function buildReader(pos) {
-  const readerProj = PROJECTS.find((p) => p.id === "reader");
-  const g = new THREE.Group();
-  g.position.set(...(pos ?? readerProj.pos));
-
-  const clamp01 = v => Math.max(0, Math.min(1, v))
-
-  // ── Timing (seconds) ─────────────────────────────────────────────────────
-  // Phase 1 — Recording:  words appear one-by-one as white pills
-  // Phase 2 — Analyzing:  all white, pill swaps to "Analyzing..."
-  // Phase 3 — Feedback:   white → colored; pill swaps to phoneme result
-  // Phase 4 — Hold / Fade-out / Gap
-  const WORD_APPEAR  = 0.5
-  const WORD_FADE_IN = 0.25
-  const N_WORDS      = 6
-  const ANALYZE_DUR  = 1.0
-  const COLOR_FADE   = 0.55
-  const HOLD         = 1.8
-  const FADE_OUT     = 0.65
-  const GAP          = 0.4
-  const PILL_FADE    = 0.35
-
-  const wordsEndT   = N_WORDS * WORD_APPEAR          // 3.0
-  const analyzeEndT = wordsEndT + ANALYZE_DUR         // 4.0
-  const colorEndT   = analyzeEndT + COLOR_FADE        // 4.55
-  const holdEndT    = colorEndT + HOLD                // 6.35
-  const SENT_DUR    = holdEndT + FADE_OUT + GAP       // 7.4
-
-  // ── Sentences ─────────────────────────────────────────────────────────────
-  // feedback.pill shows in the status pill once analysis is done.
-  // bg/fg match the flagged word's pill color so it reads as one system.
-  const SENTENCES = [
-    {
-      rows: [
-        [["The","green"],["cat","green"],["sat","green"]],
-        [["on","green"],["a","green"],["mat","lime"]],
-      ],
-      feedback: { label: "/æ/ · mat", bg: "#c7ee5e", fg: "#1d1d21" },
-    },
-    {
-      rows: [
-        [["She","green"],["can","green"],["run","coral"]],
-        [["and","green"],["play","green"],["tag","green"]],
-      ],
-      feedback: { label: "/r/ · run", bg: "#ec9576", fg: "#1d1d21" },
-    },
-    {
-      rows: [
-        [["Big","green"],["red","green"],["fish","pink"]],
-        [["swim","green"],["by","green"],["rocks","green"]],
-      ],
-      feedback: { label: "/f/ · fish", bg: "#e63b6d", fg: "#ffffff" },
-    },
-  ];
-
-  // ── Build word mesh groups ────────────────────────────────────────────────
-  // Each word gets two meshes (white + colored) at the same position.
-  // The animation crossfades between them during the feedback phase.
-  const pillH = 0.7;
-  const groups = SENTENCES.map((sent) => {
-    const sg = new THREE.Group();
-    const whiteMeshes = [];
-    const colorMeshes = [];
-
-    sent.rows.forEach((row, ri) => {
-      const texsW = row.map(([word]) => wordPillTexture(word, "white"));
-      const texsC = row.map(([word, variant]) => wordPillTexture(word, variant));
-      const rowW  = texsW.reduce((sum, t) => sum + pillH * t.aspect, 0) + (row.length - 1) * 0.18;
-      let xCursor = -rowW / 2;
-
-      row.forEach(([, variant], wi) => {
-        const tw = texsW[wi];
-        const tc = texsC[wi];
-        const pw = pillH * tw.aspect;
-        const bx = xCursor + pw / 2 + (Math.random() - 0.5) * 0.08;
-        const by = 1.0 - ri * 1.0   + (Math.random() - 0.5) * 0.05;
-        const bz = (Math.random() - 0.5) * 0.35;
-        const rx = (Math.random() - 0.5) * 0.12;
-        const ry = (Math.random() - 0.5) * 0.18;
-        const rz = (Math.random() - 0.5) * 0.05;
-        const ph = Math.random() * Math.PI * 2;
-
-        const wCard = makeFloatingCard(tw, pillH, { depthWrite: false });
-        wCard.position.set(bx, by, bz);
-        wCard.rotation.set(rx, ry, rz);
-        wCard.material.opacity = 0;
-        wCard.userData.basePos = wCard.position.clone();
-        wCard.userData.baseRot = wCard.rotation.clone();
-        wCard.userData.phase   = ph;
-        whiteMeshes.push(wCard);
-        sg.add(wCard);
-
-        const cCard = makeFloatingCard(tc, pillH, { depthWrite: false });
-        cCard.position.set(bx, by, bz + 0.001);
-        cCard.rotation.set(rx, ry, rz);
-        cCard.material.opacity = 0;
-        cCard.userData.basePos = cCard.position.clone();
-        cCard.userData.baseRot = cCard.rotation.clone();
-        cCard.userData.phase   = ph;
-        colorMeshes.push(cCard);
-        sg.add(cCard);
-
-        xCursor += pw + 0.18;
-      });
-    });
-
-    g.add(sg);
-    return { whiteMeshes, colorMeshes };
-  });
-
-  // ── Status pills — Recording → Analyzing → feedback result ───────────────
-  // All positioned at the same spot; only one visible at a time.
-  const recTex  = recordingPillTexture();
-  const procTex = statusPillTexture("Analyzing...");
-  const recPill  = makeFloatingCard(recTex,  0.55, { depthWrite: false });
-  const procPill = makeFloatingCard(procTex, 0.52, { depthWrite: false });
-  recPill.position.set(0, 2.2, 0);
-  procPill.position.set(0, 2.2, 0.003);
-  recPill.material.opacity  = 0;
-  procPill.material.opacity = 0;
-  g.add(recPill);
-  g.add(procPill);
-
-  // One feedback pill per sentence (different colors/labels)
-  const feedbackPills = SENTENCES.map((sent) => {
-    const { label, bg, fg } = sent.feedback;
-    const pill = makeFloatingCard(statusPillTexture(label, bg, fg), 0.52, { depthWrite: false });
-    pill.position.set(0, 2.2, 0.006);
-    pill.material.opacity = 0;
-    g.add(pill);
-    return pill;
-  });
-
-  // ── Hit sphere ────────────────────────────────────────────────────────────
-  const hit = new THREE.Mesh(
-    new THREE.SphereGeometry(4, 16, 16),
-    new THREE.MeshBasicMaterial({ visible: false })
-  );
-  hit.userData.projectId    = "reader";
-  hit.userData.isProjectHit = true;
-  g.add(hit);
-
-  const BASE_Y = 2.2;
-
-  g.userData = {
-    project: readerProj,
-    update: (t) => {
-      const totalT  = t % (SENT_DUR * SENTENCES.length);
-      const sentIdx = Math.floor(totalT / SENT_DUR);
-      const sentT   = totalT - sentIdx * SENT_DUR;
-
-      const master = sentT < holdEndT ? 1
-        : Math.max(0, 1 - (sentT - holdEndT) / FADE_OUT);
-
-      const pillY = BASE_Y + Math.sin(t * 0.85) * 0.05;
-
-      // Recording pill: visible while words are appearing
-      recPill.position.y = pillY;
-      recPill.material.opacity = clamp01(
-        sentT < wordsEndT
-          ? (sentT < 0.3 ? sentT / 0.3 : 1)
-          : 1 - (sentT - wordsEndT) / PILL_FADE
-      );
-
-      // Analyzing pill: crossfades in after recording, out when feedback arrives
-      procPill.position.y = pillY;
-      procPill.material.opacity = clamp01(
-        sentT < wordsEndT               ? 0
-        : sentT < wordsEndT + PILL_FADE ? (sentT - wordsEndT) / PILL_FADE
-        : sentT < analyzeEndT           ? 1
-        : 1 - (sentT - analyzeEndT) / PILL_FADE
-      );
-
-      // Feedback pills: crossfade in when colors appear, fade out with master
-      feedbackPills.forEach((pill, gi) => {
-        pill.position.y = pillY;
-        if (gi !== sentIdx) { pill.material.opacity = 0; return; }
-        const fa = sentT < analyzeEndT ? 0
-          : clamp01((sentT - analyzeEndT) / PILL_FADE);
-        pill.material.opacity = fa * master;
-      });
-
-      // Word cards
-      groups.forEach((grp, gi) => {
-        if (gi !== sentIdx) {
-          grp.whiteMeshes.forEach(c => { c.material.opacity = 0; });
-          grp.colorMeshes.forEach(c => { c.material.opacity = 0; });
-          return;
-        }
-
-        grp.whiteMeshes.forEach((card, wi) => {
-          const p  = card.userData.phase;
-          const dy = Math.sin(t * 0.8 + p) * 0.06;
-          const dx = Math.sin(t * 0.4 + p * 1.3) * 0.03;
-          const dz = Math.sin(t * 0.5 + p) * 0.015;
-
-          card.position.y = card.userData.basePos.y + dy;
-          card.position.x = card.userData.basePos.x + dx;
-          card.rotation.z = card.userData.baseRot.z + dz;
-
-          const cc = grp.colorMeshes[wi];
-          cc.position.y = cc.userData.basePos.y + dy;
-          cc.position.x = cc.userData.basePos.x + dx;
-          cc.rotation.z = cc.userData.baseRot.z + dz;
-
-          // White: appears word-by-word, fades out when feedback arrives
-          const appearT = wi * WORD_APPEAR;
-          let wa = sentT < appearT ? 0 : clamp01((sentT - appearT) / WORD_FADE_IN);
-          if (sentT > analyzeEndT) wa *= clamp01(1 - (sentT - analyzeEndT) / COLOR_FADE);
-          card.material.opacity = wa * master;
-
-          // Colored: fades in when analyzing phase ends
-          const ca = sentT < analyzeEndT ? 0
-            : clamp01((sentT - analyzeEndT) / COLOR_FADE);
-          cc.material.opacity = ca * master;
-        });
-      });
-    },
-  };
-  return g;
-}
+// The Word Wiz demo (the sound collider) lives in its own module.
+export { buildReader } from "./readerCollider.js";
 
 export function buildProjectCard(p, opts = {}, manager) {
   const slim = opts.slim ?? true;
@@ -304,6 +82,24 @@ export function buildProjectCard(p, opts = {}, manager) {
   card.userData.basePos = new THREE.Vector3(0, 0, 0);
   card.userData.phase = Math.random() * Math.PI * 2;
   g.add(card);
+
+  // A project with a `video` plays it in the card's panel: the poster (`image`)
+  // is painted first, then frames are redrawn into the card canvas while the
+  // clip plays. setPlaying() starts and stops it so only the card in view
+  // decodes video.
+  let video = null;
+  if (p.video) {
+    video = document.createElement("video");
+    Object.assign(video, { muted: true, loop: true, playsInline: true, preload: "auto" });
+    video.src = p.video;
+    video.addEventListener("loadeddata", () => updateProjectCardWithImage(t, p, video));
+  }
+  let lastFrame = -1;
+  g.userData.setPlaying = (on) => {
+    if (!video) return;
+    if (on && video.paused) video.play().catch(() => {});
+    else if (!on && !video.paused) video.pause();
+  };
 
   // If the project carries an image, load it async and paint it into the card panel
   if (p.image) {
@@ -385,6 +181,11 @@ export function buildProjectCard(p, opts = {}, manager) {
     card.position.x = Math.sin(time * 0.4 + card.userData.phase * 1.2) * 0.06;
     g.rotation.y =
       g.userData.baseRot.y + Math.sin(time * 0.3 + card.userData.phase) * 0.06;
+    // Redraw at most 30 times a second, and only when a new frame is up.
+    if (video && !video.paused && video.readyState >= 2 && time - lastFrame > 1 / 30) {
+      lastFrame = time;
+      updateProjectCardWithImage(t, p, video);
+    }
   };
   return g;
 }
@@ -438,7 +239,7 @@ export function buildArchive() {
     return { mesh, mat };
   };
 
-  // small "sha · year" label plane facing the camera (+Z)
+  // small "sha   year" label plane facing the camera (+Z)
   const labelFor = (sha, year) => {
     const c = document.createElement("canvas");
     c.width = 256;
@@ -450,7 +251,7 @@ export function buildArchive() {
     x.fillText(sha, 8, 34);
     const shaW = x.measureText(sha).width;
     x.fillStyle = "#7c776d";
-    x.fillText(`  ·  ${year}`, 8 + shaW, 34);
+    x.fillText(`    ${year}`, 8 + shaW, 34);
     const tex = new THREE.CanvasTexture(c);
     tex.colorSpace = THREE.SRGBColorSpace;
     const mesh = new THREE.Mesh(
@@ -809,77 +610,14 @@ function aboutPortraitTexture(src, manager) {
   return { tex, aspect: cw / ch };
 }
 
-// A stat tile — the design system's human/machine tension in one card: a big
-// Bricolage hero number over a tracked mono label, on a terminal panel. Reads
-// as one engineering metric, not a repeated project blurb. Data comes from
-// ABOUT_HIGHLIGHTS in projects.js.
-function aboutStatTexture({ kicker, value, label, color }) {
-  const cw = 680,
-    ch = 440;
-  const canvas = document.createElement("canvas");
-  canvas.width = cw;
-  canvas.height = ch;
-  const ctx = canvas.getContext("2d");
-  const padX = 52;
-  const maxW = cw - padX * 2;
-
-  // Panel — terminal body, hairline border.
-  ctx.fillStyle = "#161619";
-  _rr(ctx, 8, 8, cw - 16, ch - 16, 30);
-  ctx.fill();
-  ctx.strokeStyle = "#26262b";
-  ctx.lineWidth = 2;
-  _rr(ctx, 8, 8, cw - 16, ch - 16, 30);
-  ctx.stroke();
-
-  // Kicker — accent dot + machine label, uppercase + tracked (0.18em ≈ 4px).
-  const kickerY = 78;
-  ctx.fillStyle = color;
-  ctx.beginPath();
-  ctx.arc(padX + 9, kickerY, 9, 0, Math.PI * 2);
-  ctx.fill();
-  ctx.fillStyle = "#9a958b";
-  ctx.font = `500 26px 'JetBrains Mono', monospace`;
-  ctx.textAlign = "left";
-  ctx.textBaseline = "middle";
-  if ("letterSpacing" in ctx) ctx.letterSpacing = "4px";
-  ctx.fillText(kicker.toUpperCase(), padX + 32, kickerY + 2);
-  if ("letterSpacing" in ctx) ctx.letterSpacing = "0px";
-
-  // Hero value — human voice, big Bricolage display, warm cream.
-  ctx.fillStyle = "#f4f0e8";
-  ctx.font = `700 170px 'Bricolage Grotesque', sans-serif`;
-  ctx.textBaseline = "alphabetic";
-  ctx.fillText(value, padX - 2, 290);
-
-  // Label — machine caption, wrapped, dim.
-  ctx.fillStyle = "#9a958b";
-  ctx.font = `400 28px 'JetBrains Mono', monospace`;
-  ctx.textBaseline = "top";
-  let line = "";
-  let y = 330;
-  for (const w of label.split(" ")) {
-    const test = line + w + " ";
-    if (ctx.measureText(test).width > maxW && line) {
-      ctx.fillText(line.trim(), padX, y);
-      line = w + " ";
-      y += 38;
-    } else line = test;
-  }
-  ctx.fillText(line.trim(), padX, y);
-
-  return { tex: _aboutTex(canvas), aspect: cw / ch };
-}
-
 export function buildAbout(manager) {
   const ABOUT = PROJECTS.find((p) => p.id === "about");
   const g = new THREE.Group();
   g.position.set(...ABOUT.pos);
 
   // The DOM About card owns the prose, skills, and wins. The 3D layer stays
-  // sparse on purpose: the portrait on top, and below it the two engineering
-  // stat tiles (the only facts here that aren't already in the card), kept on
-  // the open side so the card never covers them.
+  // sparse on purpose: just the portrait, on the open side so the card never
+  // covers it.
 
   // Deterministic RNG so the layout is stable between reloads.
   const _rng = (() => {
@@ -912,23 +650,15 @@ export function buildAbout(manager) {
   };
 
   // ── Portrait — the human centerpiece. Terminal-framed + phosphor-graded to
-  //    match the DOM identity band. Sits at the top of the cluster, brought
-  //    slightly forward so it reads as the focal point.
+  //    match the DOM identity band. Brought slightly forward so it reads as
+  //    the focal point.
   if (ABOUT.photo) {
-    const portrait = makeFloatingCard(aboutPortraitTexture(ABOUT.photo, manager), 2.4, {
+    const portrait = makeFloatingCard(aboutPortraitTexture(ABOUT.photo, manager), 2.8, {
       opacity: 1,
     });
-    place(portrait, -0.2, 1.7, 1.0, 0.06);
+    // Centered in the open space left of the DOM card, level with it.
+    place(portrait, 0.4, 0.8, 1.0, 0.06);
   }
-
-  // ── Stat tiles — flagship engineering metrics, rendered from ABOUT_HIGHLIGHTS
-  //    in projects.js. Flagship forward, supporting pushed back in Z.
-  ABOUT_HIGHLIGHTS.forEach((h) => {
-    const tile = makeFloatingCard(aboutStatTexture(h), h.size, {
-      opacity: h.opacity ?? 0.95,
-    });
-    place(tile, h.dx, h.dy, h.fz, 0.1);
-  });
 
   g.userData = {
     project: ABOUT,
@@ -1081,8 +811,8 @@ export function loadRobotModel(scene) {
 export function buildScreenshotPanes(scene, allUpdaters, manager) {
   const loader = new THREE.TextureLoader(manager);
   const animatedPanes = [];
-  // Each slot: { mesh, border } — filled once the texture loads
-  const paneRefs = SCREENSHOT_PANES.map(() => ({ mesh: null, border: null }));
+  // Each slot: { mesh } — filled once the texture loads
+  const paneRefs = SCREENSHOT_PANES.map(() => ({ mesh: null }));
 
   SCREENSHOT_PANES.forEach((cfg, idx) => {
     loader.load(
@@ -1097,44 +827,26 @@ export function buildScreenshotPanes(scene, allUpdaters, manager) {
         const w = cfg.height * aspect;
         const mesh = new THREE.Mesh(
           new THREE.PlaneGeometry(w, cfg.height),
+          // Opaque and depth-writing: a see-through pane let the field and the
+          // auto path behind it show through the screenshot.
           new THREE.MeshBasicMaterial({
             map: tex,
-            transparent: true,
-            opacity: 0.92,
             side: THREE.DoubleSide,
-            depthWrite: false,
           })
         );
         mesh.position.set(...cfg.pos);
         mesh.rotation.y = cfg.rotY;
         mesh.rotation.x = cfg.rotX;
 
-        // dark shadow-border behind the pane
-        const border = new THREE.Mesh(
-          new THREE.PlaneGeometry(w + 0.14, cfg.height + 0.14),
-          new THREE.MeshBasicMaterial({
-            color: 0x000000,
-            transparent: true,
-            opacity: 0.5,
-            depthWrite: false,
-          })
-        );
-        border.position.set(cfg.pos[0], cfg.pos[1], cfg.pos[2] - 0.05);
-        border.rotation.y = cfg.rotY;
-        border.rotation.x = cfg.rotX;
-
-        scene.add(border);
+        // No frame behind the pane: the screenshot is the whole object.
         scene.add(mesh);
 
-        for (const m of [mesh, border]) {
-          m.userData.basePos = m.position.clone();
-          m.userData.phase = cfg.phase;
-          m.userData.speed = cfg.speed;
-          animatedPanes.push(m);
-        }
+        mesh.userData.basePos = mesh.position.clone();
+        mesh.userData.phase = cfg.phase;
+        mesh.userData.speed = cfg.speed;
+        animatedPanes.push(mesh);
 
         paneRefs[idx].mesh = mesh;
-        paneRefs[idx].border = border;
       },
       undefined,
       () => {
@@ -1159,17 +871,13 @@ export function buildScreenshotPanes(scene, allUpdaters, manager) {
       const ref = paneRefs[i];
       if (!ref?.mesh) return;
       ref.mesh.position.set(pos[0], pos[1], pos[2]);
-      ref.border.position.set(pos[0], pos[1], pos[2] - 0.05);
       ref.mesh.userData.basePos.set(pos[0], pos[1], pos[2]);
-      ref.border.userData.basePos.set(pos[0], pos[1], pos[2] - 0.05);
     },
     setPaneRot(i, rotY, rotX) {
       const ref = paneRefs[i];
       if (!ref?.mesh) return;
       ref.mesh.rotation.y = rotY;
       ref.mesh.rotation.x = rotX;
-      ref.border.rotation.y = rotY;
-      ref.border.rotation.x = rotX;
     },
   };
 }

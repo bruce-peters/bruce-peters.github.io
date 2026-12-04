@@ -25,3 +25,6 @@ dist-ssr
 
 # Claude Code
 .claude
+
+# Phone/camera masters: too big for GitHub (100 MB cap), and they keep GPS tags
+assets-src/video/*.mov

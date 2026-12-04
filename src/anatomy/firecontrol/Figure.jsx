@@ -126,7 +126,7 @@ export default function FireControlFigure({ readout }) {
       writeText(counters.course, String(Math.round(st.course) % 360).padStart(3, '0'))
       const ready = Math.abs(st.heading - s.lead) < HEADING_TOLERANCE && Math.abs(st.hood - s.hood) < HOOD_TOLERANCE
       setOn(lamp, ready)
-      const text = `${s.distance.toFixed(1)} m · ${speed.toFixed(1)} m/s · lead ${Math.round(s.lead)}° · hood ${Math.round(s.hood)}°`
+      const text = `${s.distance.toFixed(1)} m   ${speed.toFixed(1)} m/s   lead ${Math.round(s.lead)}°   hood ${Math.round(s.hood)}°`
       if (readout.current && readout.current.textContent !== text) readout.current.textContent = text
     }
 

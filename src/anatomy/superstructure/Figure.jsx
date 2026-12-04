@@ -122,8 +122,8 @@ export default function SuperstructureFigure({ readout }) {
       // Corner readout.
       const text =
         hover >= 0
-          ? `lever ${hover + 1} · ${name(STATES[hover])}`
-          : `${name(s.current)} · ${e.toFixed(1)} in · ${Math.round(s.pivot.x)}°` + (held === 'pole' ? ' · waiting on pole' : held === 'loop' ? ' · stow loops to intake' : '')
+          ? `lever ${hover + 1}   ${name(STATES[hover])}`
+          : `${name(s.current)}   ${e.toFixed(1)} in   ${Math.round(s.pivot.x)}°` + (held === 'pole' ? '   waiting on pole' : held === 'loop' ? '   stow loops to intake' : '')
       if (readout.current && readout.current.textContent !== text) readout.current.textContent = text
     }
 

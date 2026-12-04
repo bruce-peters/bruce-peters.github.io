@@ -7,7 +7,6 @@ import ProjectSection from './components/ProjectSection.jsx'
 import LoadingScreen from './components/LoadingScreen.jsx'
 import TuneMode from './components/TuneMode.jsx'
 import ResumeView from './components/ResumeView.jsx'
-import { play } from './lib/audio.js'
 
 const isLocalhost = window.location.hostname === 'localhost'
 
@@ -44,11 +43,13 @@ export default function App() {
   const containerRef = useRef(null)
   const sceneRef = useRef(null)
   const sectionRefs = useRef([])
+  // One stable ref callback per section, so the memoized sections don't see a
+  // new ref prop (and re-render) every time App does.
+  const sectionRefSetters = useRef(PROJECTS.map((_, i) => (el) => { sectionRefs.current[i] = el }))
 
   const handleProjectChange = useCallback((project, index) => {
     setActiveProject(project)
     setActiveIndex(index)
-    play('snap')
   }, [])
 
   const toggleResumeMode = useCallback(() => {
@@ -126,7 +127,6 @@ export default function App() {
   }, [])
 
   const openExternalLink = useCallback((href) => {
-    play('whoosh')
     setExiting(true)
     sceneRef.current?.startExitAnimation(() => {
       window.open(href, '_blank', 'noopener,noreferrer')
@@ -222,7 +222,7 @@ export default function App() {
         {PROJECTS.map((p, i) => (
           <ProjectSection
             key={p.id}
-            ref={el => { sectionRefs.current[i] = el }}
+            ref={sectionRefSetters.current[i]}
             project={p}
             side={CARD_SIDES[i]}
             onExternalLink={openExternalLink}

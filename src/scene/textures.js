@@ -269,9 +269,10 @@ function _drawProjectCard(canvas, p, imgEl, imgEl2 = null, slim = false) {
     ctx.fillStyle = '#0c0c0e'
     roundRect(ctx, px, py, pw, ph, radius)
     ctx.fill()
-    if (el && (el.naturalWidth > 0 || el.width > 0)) {
-      const iw = el.naturalWidth || el.width
-      const ih = el.naturalHeight || el.height
+    // Images report naturalWidth, video frames videoWidth, canvases width.
+    const iw = el ? (el.naturalWidth || el.videoWidth || el.width) : 0
+    const ih = el ? (el.naturalHeight || el.videoHeight || el.height) : 0
+    if (iw > 0 && ih > 0) {
       const srcRatio = iw / ih
       const dstRatio = pw / ph
       let sx, sy, sw, sh
@@ -304,13 +305,8 @@ function _drawProjectCard(canvas, p, imgEl, imgEl2 = null, slim = false) {
     drawImagePanel(imgEl, imgX, imgY, imgW, imgH, panelR)
   }
 
-  // Slim mode: screenshot only + a thin green accent edge along the bottom. No text.
-  if (slim) {
-    ctx.fillStyle = '#57d36a'
-    roundRect(ctx, imgX, ch - 22, Math.min(80, imgW), 5, 2.5)
-    ctx.fill()
-    return
-  }
+  // Slim mode: screenshot only. No text.
+  if (slim) return
 
   // --- Left column text ---
   const textMaxW = imgX - 80  // ~460 px
@@ -385,7 +381,10 @@ function _drawProjectCard(canvas, p, imgEl, imgEl2 = null, slim = false) {
 }
 
 export function projectCardTexture(p, slim = false) {
-  const cw = p.image2 ? 1324 : 1024, ch = 640
+  // `mediaAspect` (width / height) sizes a slim card to its media so nothing
+  // is cropped; the 26px inset on each side matches the slim image panel.
+  const cw = p.image2 ? 1324 : 1024
+  const ch = slim && p.mediaAspect ? Math.round((cw - 52) / p.mediaAspect + 52) : 640
   const canvas = document.createElement('canvas')
   canvas.width = cw; canvas.height = ch
   _drawProjectCard(canvas, p, null, null, slim)

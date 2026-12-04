@@ -38,11 +38,9 @@ export default function AnatomyPlate({ id, heading }) {
   return (
     <div ref={ref} className="bp-anatomy bp-anatomy-banner iso" data-theme="dark">
       <div className="bp-anatomy-labels" aria-hidden="true">
-        <span data-corner="title">{spec.title}</span>
-        <span data-corner="hint">{spec.hint}</span>
         <span data-corner="readout" ref={readout}>{spec.rest}</span>
       </div>
-      <button type="button" className="bp-anatomy-expand" onClick={() => setOpen(true)} aria-label={`Expand the ${spec.title} figure`}>
+      <button type="button" className="bp-anatomy-expand" onClick={() => setOpen(true)} aria-label={`Expand the ${heading ?? spec.title} figure`}>
         expand <span aria-hidden="true">⤢</span>
       </button>
       {near ? (
@@ -89,20 +87,15 @@ function AnatomyModal({ spec, heading, onClose }) {
       }}
       role="dialog"
       aria-modal="true"
-      aria-label={`${heading ?? spec.title}: ${spec.title}`}
+      aria-label={heading ?? spec.title}
     >
       <div className="relative w-full max-w-[1360px] h-[min(90vh,880px)] flex flex-col border border-line rounded-[14px] bg-ink-800 overflow-hidden shadow-2xl">
         <span className="absolute top-0 left-0 right-0 h-[3px] z-10" style={{ background: '#57d36a', boxShadow: '0 0 16px rgba(87,211,106,0.5)' }} />
 
         <div className="flex items-center justify-between gap-3 px-4 md:px-5 py-3 border-b border-line">
-          <div className="min-w-0 flex items-baseline gap-3">
-            {heading && (
-              <span className="font-display font-bold text-[18px] md:text-[20px] leading-none tracking-[-0.02em] text-fg whitespace-nowrap">
-                {heading}
-              </span>
-            )}
-            <span className="font-mono text-[10px] tracking-[0.18em] uppercase text-dim2 truncate">{spec.title}</span>
-          </div>
+          <span className="min-w-0 font-display font-bold text-[18px] md:text-[20px] leading-none tracking-[-0.02em] text-fg truncate">
+            {heading ?? spec.title}
+          </span>
           <button
             ref={closeRef}
             onClick={onClose}
@@ -120,8 +113,7 @@ function AnatomyModal({ spec, heading, onClose }) {
         </div>
 
         <div className="flex items-center justify-between gap-4 px-4 md:px-5 py-3 border-t border-line font-mono text-[11px]">
-          <span className="tracking-[0.14em] uppercase text-dim2 hidden sm:inline">{spec.hint}</span>
-          <span ref={readout} className="text-dim tabular-nums ml-auto">{spec.rest}</span>
+          <span ref={readout} className="text-dim tabular-nums ml-auto whitespace-pre">{spec.rest}</span>
         </div>
       </div>
     </div>,

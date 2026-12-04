@@ -1,13 +1,11 @@
 import useInView from '../hooks/useInView.js'
-import useMagnetic from '../hooks/useMagnetic.js'
-import { chipDot } from '../utils/chipColors.js'
+import TechLogo from './TechLogo.jsx'
 import GitHubStats from './GitHubStats.jsx'
 
 // The About card — a richer variant of ProjectCard. Keeps the same glass shell
 // and glass-settle entrance, but adds an identity band (optional portrait +
 // name/now), a human-voice headline, the language-chip row, a stat grid, and
-// the CTAs. The 3D `buildAbout()` companion only adds the portrait and two
-// engineering stat tiles, so nothing here should be repeated over there.
+// the CTAs. The 3D `buildAbout()` companion only adds the portrait.
 
 // Secondary CTA — filled ink pill, medium weight, dimmer text. Sits beside the
 // solid green primary without competing with it; warms to cream + a faint
@@ -17,7 +15,6 @@ const SECONDARY_BTN =
 
 export default function AboutCard({ project, side, onViewWork }) {
   const [ref, inView] = useInView()
-  const viewWorkRef = useMagnetic(0.25)
   const reduce =
     typeof window !== 'undefined' &&
     window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
@@ -42,31 +39,22 @@ export default function AboutCard({ project, side, onViewWork }) {
         willChange: 'opacity, transform',
       }}
     >
-      {/* colored top bar — the brand-green accent */}
-      <span
-        className="absolute top-0 left-0 right-0 h-[3px]"
-        style={{ background: '#57d36a', boxShadow: '0 0 16px rgba(87,211,106,0.5)' }}
-      />
-
-      {/* Kicker */}
-      <div className="flex justify-between items-baseline mb-5 font-mono">
-        <span className="text-[11px] tracking-[0.2em] uppercase text-dim">
-          <span className="text-accent">// about</span>
-        </span>
-      </div>
-
       {/* Identity band — name / now. The portrait lives in the 3D scene
           (buildAbout's centerpiece), not here. */}
       <div className="mb-5">
         <p className="font-display font-extrabold text-[25px] leading-none tracking-[-0.02em] m-0 mb-2.5 text-fg">
           {project.name}
         </p>
-        <p className="font-mono text-[11px] text-dim2 flex items-center gap-2 m-0">
-          <span
-            className={`w-[7px] h-[7px] rounded-full bg-accent shrink-0 ${reduce ? '' : 'animate-pulse2'}`}
-            style={{ boxShadow: '0 0 8px #57d36a' }}
-          />
-          <b className="text-cream-dim font-medium">now —</b> {project.now}
+        <p className="font-mono text-[11px] text-dim2 m-0">
+          {/* Status as a shell prompt: path, prompt, value, caret. */}
+          <span>
+            <span className="text-accent">~/now</span> <span className="text-dim2">$</span>{' '}
+            <span className="text-cream-dim">{project.now}</span>
+            <span
+              aria-hidden="true"
+              className="inline-block h-[11px] w-[6px] ml-1 translate-y-[1px] bg-accent motion-safe:animate-caret"
+            />
+          </span>
         </p>
       </div>
 
@@ -81,15 +69,15 @@ export default function AboutCard({ project, side, onViewWork }) {
         {project.desc}
       </p>
 
-      {/* Tech chips */}
+      {/* Tech stack — a bare row, same as ProjectCard */}
       {project.tags?.length > 0 && (
-        <div className="flex flex-wrap gap-2 mb-5">
+        <div className="flex flex-wrap gap-x-4 gap-y-2 mb-5">
           {project.tags.map(t => (
             <span
               key={t}
-              className="inline-flex items-center gap-1.5 font-mono text-[10px] tracking-[0.12em] uppercase text-dim border border-line rounded-full px-2.5 py-1"
+              className="inline-flex items-center gap-1.5 font-mono text-[11px] lowercase text-dim"
             >
-              <span className={`inline-block w-1.5 h-1.5 rounded-full ${chipDot(t)}`} />
+              <TechLogo label={t} />
               {t}
             </span>
           ))}
@@ -111,7 +99,7 @@ export default function AboutCard({ project, side, onViewWork }) {
             >
               {v}
             </div>
-            <div className="font-mono text-[10.5px] tracking-[0.1em] uppercase text-dim2 mt-2">
+            <div className="font-mono text-[11px] text-dim2 mt-2">
               {l}
             </div>
           </div>
@@ -123,7 +111,6 @@ export default function AboutCard({ project, side, onViewWork }) {
           secondaries are quieter filled-ink pills so they read as a pair. */}
       <div className="flex gap-2 flex-wrap items-center">
         <button
-          ref={viewWorkRef}
           onClick={() => onViewWork?.()}
           className="inline-flex items-center gap-2 whitespace-nowrap font-mono font-bold text-[13px] leading-4 tracking-[0.02em] rounded-full px-5 py-2.5 bg-accent text-bg transition-shadow duration-200 hover:shadow-[0_0_0_1px_rgba(87,211,106,0.4),0_8px_32px_rgba(87,211,106,0.35)] border border-accent cursor-pointer after:content-['→']"
         >

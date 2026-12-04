@@ -38,47 +38,34 @@ export default function DesmosModal({ graph, onClose }) {
       aria-modal="true"
       aria-label={`${graph.title} (live Desmos graph)`}
     >
-      <div className="relative w-full max-w-[1360px] h-[min(90vh,880px)] flex flex-col border border-line rounded-[14px] bg-ink-800 overflow-hidden shadow-2xl">
-        <span
-          className="absolute top-0 left-0 right-0 h-[3px] z-10"
-          style={{ background: '#57d36a', boxShadow: '0 0 16px rgba(87,211,106,0.5)' }}
-        />
-
-        {/* Title bar */}
-        <div className="flex items-center justify-between gap-3 px-4 md:px-5 py-3 border-b border-line">
-          <div className="min-w-0 flex items-baseline gap-3">
-            <span className="font-display font-bold text-[18px] md:text-[20px] leading-none tracking-[-0.02em] text-fg whitespace-nowrap">
-              {graph.title}
-            </span>
-            <span className="font-mono text-[10px] tracking-[0.18em] uppercase text-dim2 truncate hidden sm:inline">
-              {graph.tag}
-            </span>
-          </div>
-          <div className="flex items-center gap-2 shrink-0">
-            <a
-              href={graph.href}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 font-mono font-bold text-[12px] tracking-[0.02em] text-cream border border-line rounded-full px-4 py-1.5 no-underline transition-all duration-200 hover:border-accent hover:text-accent"
-            >
-              open in desmos ↗
-            </a>
-            <button
-              ref={closeRef}
-              onClick={onClose}
-              aria-label="Close"
-              className="inline-flex items-center gap-1.5 font-mono text-[11px] tracking-[0.12em] uppercase text-dim bg-transparent border border-line rounded-full px-3 py-1.5 cursor-pointer transition-colors duration-200 hover:text-fg hover:border-dim2"
-            >
-              <span className="hidden sm:inline">esc</span> ✕
-            </button>
-          </div>
+      <div className="relative w-full max-w-[1360px] h-[min(90vh,880px)] flex flex-col">
+        {/* Controls sit above the window, on the dimmed page, so the graph
+            gets the whole window. */}
+        <div className="flex justify-end items-center gap-2 mb-2.5">
+          <a
+            href={graph.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1.5 font-mono font-bold text-[12px] tracking-[0.02em] text-cream border border-line bg-ink-800 rounded-full px-4 py-1.5 no-underline transition-all duration-200 hover:border-accent hover:text-accent"
+          >
+            open in desmos ↗
+          </a>
+          <button
+            ref={closeRef}
+            onClick={onClose}
+            aria-label="Close"
+            className="inline-flex items-center gap-1.5 font-mono text-[11px] text-dim bg-ink-800 border border-line rounded-full px-3 py-1.5 cursor-pointer transition-colors duration-200 hover:text-fg hover:border-dim2"
+          >
+            <span className="hidden sm:inline">esc</span> ✕
+          </button>
         </div>
 
+      <div className="relative flex-1 min-h-0 flex flex-col border border-line rounded-[14px] bg-ink-800 overflow-hidden shadow-2xl">
         {/* Live graph */}
         <div className="relative flex-1 bg-white">
           {!loaded && (
             <div className="absolute inset-0 flex items-center justify-center bg-ink-900">
-              <span className="font-mono text-[11px] tracking-[0.18em] uppercase text-dim">
+              <span className="font-mono text-[11px] text-dim">
                 loading graph<span className="animate-caret">_</span>
               </span>
             </div>
@@ -93,10 +80,12 @@ export default function DesmosModal({ graph, onClose }) {
           />
         </div>
 
-        {/* Blurb */}
+        {/* Title and blurb */}
         <p className="m-0 px-4 md:px-5 py-3 border-t border-line text-[13px] leading-[1.55] text-cream-dim">
+          <span className="font-display font-bold text-[15px] tracking-[-0.01em] text-fg mr-2">{graph.title}</span>
           {graph.blurb}
         </p>
+      </div>
       </div>
     </div>,
     document.body

@@ -58,6 +58,17 @@ export const SCREENSHOT_PANES = [
     speed: 0.5,
   },
   {
+    // Worlds 2025 team photo, lower right of the 2025 robot view, under the clip.
+    src: "/screenshots/worlds-2025-team.webp",
+    aspect: 4 / 3,
+    pos: [-6.06, 1.14, -21.25],
+    rotY: 3.13,
+    rotX: 0.31,
+    height: 1.6,
+    phase: 0.9,
+    speed: 0.4,
+  },
+  {
     src: "/screenshots/desmos/neural-net.webp",
     aspect: 1.5,
     pos: [-8.5, 14.5, -42],
@@ -92,46 +103,13 @@ export const SCREENSHOT_PANES = [
 export const SCENE_ELEMENTS = [
   { id: "field", label: "FRC Field", pos: [0, 0, 0] },
   { id: "field2025", label: "FRC Field 2025 (Reefscape)", pos: [0, 0, -20] },
-  { id: "readerDemo", label: "Word Wiz Demo", pos: [14.25, 9.52, -8.69] },
-];
-
-// Stat tiles that float in the About cluster below the portrait. Each is a
-// big Bricolage hero number over a tracked mono label — the design system's
-// human-voice / machine-output tension in one card. Rendered procedurally by
-// buildAbout(); edit freely. Pick the *engineering* metric, not the trophy —
-// the About card's stat grid already lists the wins, so these add depth instead
-// of repeating it. `color` is a /bp/ palette hex; `dx`/`dy`/`fz` place it in the
-// card plane (fz = toward/away in Z), `size` is world height, `opacity` fades
-// far cards back.
-export const ABOUT_HIGHLIGHTS = [
-  {
-    kicker: "word wiz ai",
-    value: "2s",
-    label: "inference, down from 20s",
-    color: "#57d36a",
-    dx: -2.0,
-    dy: -1.2,
-    fz: -0.3,
-    size: 1.9,
-    opacity: 0.97,
-  },
-  {
-    kicker: "robot sim",
-    value: "3×",
-    label: "team throughput",
-    color: "#c7ee5e",
-    dx: 1.6,
-    dy: -1.9,
-    fz: -1.6,
-    size: 1.55,
-    opacity: 0.92,
-  },
+  { id: "readerDemo", label: "Word Wiz Demo", pos: [14.25, 9.2, -8.69] },
 ];
 
 export const ARCHIVE_WORKS = [
   {
     title: "Word-Level Gaze Tracking",
-    sub: "A reading tracker that follows which word you're actually looking at, built alongside the BU research. Webcam gaze is far too noisy for word-level accuracy on its own, so it detects Z-jumps (the sweep from the end of one line to the start of the next) to follow line changes, then re-fits calibration by linear regression every time a line finishes — because readers drift away from their calibration constantly, kids most of all. Ships as a Python desktop app and a native Swift/ARKit build.",
+    sub: "A reading tracker that follows which word you're actually looking at, built alongside the BU research. Webcam gaze is far too noisy for word-level accuracy on its own, so it detects Z-jumps (the sweep from the end of one line to the start of the next) to follow line changes, then re-fits calibration by linear regression every time a line finishes, because readers drift away from their calibration constantly, kids most of all. Ships as a Python desktop app and a native Swift/ARKit build.",
     tag: "Swift + ARKit + Python + OpenCV",
     year: "2026",
     href: null,
@@ -152,7 +130,7 @@ export const ARCHIVE_WORKS = [
   },
   {
     title: "Crab Hunt",
-    sub: "A live scavenger hunt run as a web app — teams claim challenges, submit photo proof, and watch a shared leaderboard update in real time. 1st place at PantherHacks.",
+    sub: "A live scavenger hunt run as a web app: teams claim challenges, submit photo proof, and watch a shared leaderboard update in real time. 1st place at PantherHacks.",
     tag: "1st @ PantherHacks + TypeScript + React",
     year: "2026",
     href: "https://crab-hunt.vercel.app",
@@ -188,7 +166,7 @@ export const ARCHIVE_WORKS = [
   {
     title: "Sci-Oly Bot",
     sub: "PID heading + pose estimation in block code on a Lego base. Third place.",
-    tag: "3rd · Science Olympiad",
+    tag: "3rd @ Science Olympiad",
     year: "2024",
     href: null,
     image: "/screenshots/scioly-robot.webp",
@@ -249,7 +227,7 @@ export const ARCHIVE_WORKS = [
     title: "Non-Euclidean Escape",
     sub: "This is a non-euclidean escape game that I built using Unity. This game took me around a year to develop but I wasn't able to finish it due to a corruption of the files (it kindof fits with the theme ig). It features a non-euclidean world with portals making the levels very confusing where the player must escape. It was inspired by games like Portal and Antichamber. The game is still playable and has a decent amount of polish. All of the content is done except for the very final level.",
     tag: "Unity · C# · Blender",
-    year: "2021 — 2022",
+    year: "2021 to 2022",
     href: "https://bobcat9.itch.io/non-euclidean-escape",
     image: "/screenshots/non-euclidean-escape.webp",
   },
@@ -265,11 +243,12 @@ export const ARCHIVE_WORKS = [
 
 export const ARCHIVE_PROJECTS = ARCHIVE_WORKS.map((w, i) => ({
   id: `archive-${i}`,
-  index: String(i + 9).padStart(2, "0"),
+  index: String(i + 10).padStart(2, "0"),
   label: "Archive",
   title: w.title,
   desc: w.sub,
-  tags: [w.tag],
+  // One chip per tool: "React + Firebase" and "Unity · C#" become two chips.
+  tags: w.tag.split(/\s+[+·]\s+/),
   stats: [],
   year: w.year,
   cta: w.href ? { label: "Open project", href: w.href } : null,
@@ -291,7 +270,7 @@ export const PROJECTS = [
     label: "Overview",
     title: "Selected works",
     desc: "I'm a developer that has spent the last 7 years building cool things. I build robots, reading software, scouting tool, random hackathon projects. Scroll around to see what I've made",
-    tags: ["2019 — Present"],
+    tags: ["since 2019"],
     stats: [],
     year: "",
     cta: null,
@@ -307,15 +286,15 @@ export const PROJECTS = [
     title: "",
     name: "Bruce Peters",
     role: "builder · frc programmer · founder\nburlingame, ca",
-    now: "starting school & writing a few papers",
+    now: "college apps & looking for spring internships",
     photo: "/screenshots/Headshot.webp",
     headline: "i build things that <em>outlast me.</em>",
-    desc: "high-school senior from the bay area. i started in scratch at 9, moved to unity at 12, programmed my robotics team to an frc world championship at 15, and build ai products between seasons. Like word wiz, a reading tutor that hears the exact sounds kids miss in learning to read. this past summer i spent six weeks at boston university on rise, comparing models that detect when a kid goes off task during reading tutoring. that work is now a paper submitted to lak27.",
-    tags: ["Java", "Python", "TypeScript", "JavaScript", "C#", "C++", "PHP", "HTML/CSS"],
+    desc: "high-school senior from the bay area. i started in java at 9, moved to unity at 12, programmed my robotics team to an frc world championship at 15, and build ai products between seasons. Like word wiz, a reading tutor that hears the exact sounds kids miss in learning to read. this past summer i spent six weeks at boston university on rise, comparing models that detect when a kid goes off task during reading tutoring. that work is now a paper submitted to lak27.",
+    tags: ["Java", "Python", "C++", "TypeScript", "JavaScript", "C#", "PHP", "HTML/CSS"],
     stats: [
       ["7+", "yrs building"],
-      ["1st", "worlds '25"],
-      ["13k+", "visitors"],
+      ["1st", "frc world champion"],
+      ["14k+", "word wiz visitors"],
     ],
     year: "",
     cta: { label: "view work", href: "#work" },
@@ -328,6 +307,7 @@ export const PROJECTS = [
     id: "robotics",
     index: "01",
     label: "Iron Panthers FRC · Programming Manager",
+    kicker: "programming manager",
     title: "Iron Panthers Robot",
     desc: "Programming Manager on Iron Panthers (FRC). I wrote the superstructure state machine (elevator + pivot coordination with safety interlocks) that scored every point for the robot through the 2025 season, capped by a World Championship win in Houston out of 4,000+ teams. For our 2026 season, I wrote our trajectory finding code that helped us shoot on the move and from anywhere on the field. All of which was only possible because of a simulation framework I've implemented for the team.",
     tags: ["Java", "WPILib", "OpenCV", "AdvantageKit"],
@@ -337,8 +317,9 @@ export const PROJECTS = [
       ["1st", "Worlds 2025"],
       ["1000+", "hrs logged"],
     ],
-    year: "2023 — Present",
+    year: "since 2023",
     cta: { label: "Team site", href: "https://ironpanthers.com" },
+    repo: "https://github.com/Iron-Panthers",
     anatomy: "firecontrol",
     pos: [6.09, 1.8, -5.37],
     focusOffset: [-3.75, 0.89, 16.64],
@@ -349,19 +330,25 @@ export const PROJECTS = [
     id: "reader",
     index: "02",
     label: "Word Wiz AI · Solo founder",
+    kicker: "solo founder",
     title: "Word Wiz AI",
     desc: "This is an AI reading tutor I built and run solo. A kid reads a sentence out loud, and the backend runs four ML models plus a grapheme-to-phoneme alignment step to figure out which exact sounds they got wrong, like saying HOSE instead of HOUSE. It then writes the next sentence around the sounds they are still missing so they keep practicing what they actually need. The hardest part was speed. I got the server's response time down from 8.6 seconds to 1.7 by streaming the results, generating the feedback with rules instead of GPT (so GPT only writes the next sentence), and running text-to-speech and GPT in parallel. It placed 2nd in the Congressional App Challenge.",
     tags: ["React", "FastAPI", "PyTorch", "AWS", "MySQL"],
-    image: "/screenshots/word-wiz-practice.webp",
+    image: "/screenshots/word-wiz-story.webp",
     stats: [
-      ["13,000+", "visitors"],
-      ["240+", "signups"],
+      ["14k+", "visitors"],
+      ["350+", "signups"],
       ["2nd", "CAC 2024"],
     ],
-    year: "2024 — Present",
+    year: "since 2024",
     cta: { label: "wordwizai.com", href: "https://wordwizai.com" },
+    repo: "https://github.com/wordwizai/word-wiz-ai",
     anatomy: "soundsorter",
     pos: [14.19, 7.04, -8.23],
+    // The app screenshot card hangs below the sound-collider demo
+    // (readerDemo) so the two don't overlap.
+    cardPos: [13.9, 6.15, -8.0],
+    cardScale: 1.35,
     focusOffset: [0.47, 2.16, 11.16],
     lookAt: [16.7, 8.6, -7.05],
     cardRotY: 0.15,
@@ -370,6 +357,7 @@ export const PROJECTS = [
     id: "bu-research",
     index: "03",
     label: "BU RISE · Ohn-Bar Lab",
+    kicker: "bu rise · ohn-bar lab",
     title: "Off-Task Detection",
     desc: "Started as six weeks in Prof. Eshed Ohn-Bar's lab at Boston University on RISE, and is now a paper submitted to LAK27. I wanted to know whether spotting when a young kid goes off task really needs gaze, head pose, and body pose. We hand-coded 14 kindergarten to second-grade phonics tutoring sessions second by second, and I compared a frozen DINOv2 image encoder with a small head against a 96-feature gaze and pose pipeline, a pose graph network, and a zero-shot vision-language model. The simplest model was the most accurate on held-out sessions, by a small margin, and led most during teacher instruction.",
     tags: ["PyTorch", "DINOv2", "Qwen-VL", "WhisperX"],
@@ -397,10 +385,15 @@ export const PROJECTS = [
     id: "sim",
     index: "04",
     label: "Robot Simulation Platform",
+    kicker: "iron panthers frc",
     title: "FRC Robot Simulation",
     desc: "A complete WPILib simulation of our physical robot: physics, mechanisms, sensors, and the AprilTag vision pipeline, so the programming team can write and test code without waiting for hardware time. The idea came from a conference talk at Worlds, where I realized simulation could 3× our throughput. I built it that offseason, and the team still uses it every build season.",
     tags: ["Java", "WPILib", "Physics sim"],
-    image: "/screenshots/robot-sim.webp",
+    // The sim video from the maker portfolio (final media/frc-sim-video.mov),
+    // silent and 720 px wide; the poster shows until it loads.
+    image: "/video/robot-sim-poster.webp",
+    video: "/video/robot-sim.mp4",
+    mediaAspect: 720 / 406,
     stats: [
       ["3×", "team throughput"],
       ["2025", "shipped"],
@@ -417,19 +410,21 @@ export const PROJECTS = [
     id: "scouting",
     index: "05",
     label: "Scouting App · Iron Panthers",
+    kicker: "iron panthers frc",
     title: "Iron Panthers Scouting App",
     desc: "Rebuilt from scratch after inheriting a broken prototype from a graduating senior. I taught myself web development to understand the codebase, then rewrote it entirely. It uses a React TypeScript frontend, Firebase realtime backend, Google Sheets pipeline for post-event analysis. 20+ scouts run it simultaneously during matches, feeding a live dashboard the strategy team uses to make alliance selection picks. The frontend skills I built here are what eventually let me go build Word Wiz AI. I would then go on to rebuild the entire app from scratch, AGAIN, this time using the new tools that had come out in the meantime like generative AI to improve the design and add features to the original app.",
     tags: ["React", "TypeScript", "Vite", "Tailwind", "Firebase"],
     image: "/screenshots/scouting-mobile-homescreen.webp",
     stats: [
       ["30+", "scouts/event"],
-      ["2024", "rewritten"],
+      ["2×", "rewritten from scratch"],
     ],
-    year: "2024 — Present",
+    year: "since 2024",
     cta: {
       label: "scout.ironpanthers.com",
       href: "https://scout.ironpanthers.com",
     },
+    repo: "https://github.com/Iron-Panthers/2026-scout",
     anatomy: "scouting",
     pos: [13.4, -6.71, 10.29],
     focusOffset: [-5, 7.91, 6.99],
@@ -440,31 +435,78 @@ export const PROJECTS = [
     id: "robot2025",
     index: "06",
     label: "Iron Panthers FRC · 2025 Reefscape",
+    kicker: "superstructure code",
     title: "Iron Panthers 2025",
     desc: "Programmed our WORLD CHAMPION 2025 FRC robot. I worked ont he superstructure (elevator, pivot, end-effector) code that scored every single point in our competitions. It was a very complex state-machine as we were incredibly restricted by the mechanical team. The autonomous and teleop paths you're watching are the actual robot, driven by the superstructure state machine I wrote.",
     tags: ["Java", "WPILib"],
     stats: [],
     year: "2025",
     cta: null,
+    repo: "https://github.com/Iron-Panthers/FRC-2025",
     anatomy: "superstructure",
     pos: [-9.79, 3.33, -17.89],
     focusOffset: [6.85, 1.15, -9.6],
     lookAt: [-3.1, 0.81, -15.95],
-    cardRotY: 1.5792,
+    // The video card hangs upper right of the view, in the air over the far
+    // side of the field, turned to face the camera.
+    cardPos: [-4.85, 4.03, -21.36],
+    cardScale: 0.5,
+    cardRotY: 3.13,
+    cardRotX: 0.31,
+    // Phone clip from the stands, Houston 2025: the screen calls the final, then
+    // confetti. Cut and muted by hand from the master in assets-src/video.
+    image: "/video/worlds-2025-poster.webp",
+    video: "/video/worlds-2025.mp4",
+    mediaAspect: 704 / 396,
+  },
+  {
+    id: "autoscout",
+    index: "07",
+    label: "Auto-scout · Side project",
+    kicker: "side project",
+    title: "Auto-scout",
+    desc: "Scouts FRC matches straight from the broadcast video, with no scouts in the stands. It reads each alliance's fuel counter off the screen, finds every robot and reads its bumper number, follows every ball in the air, then splits each jump of the scoreboard among the robots that just launched. I built it over a few weekends. On 54 Chezy Champs quals our team scouted by hand, it names the right robot 96.7% of the time, and its per-robot fuel counts are off by less than two human scouts watching the same robot disagree with each other.",
+    tags: ["Python", "PyTorch", "YOLO", "OpenCV", "DINOv2"],
+    stats: [
+      ["96.7%", "robots identified"],
+      ["3%", "off official totals"],
+      ["131", "matches processed"],
+    ],
+    year: "2026",
+    cta: null,
+    repo: "https://github.com/bruce-peters/frc-auto-scout",
+    // Pinned right so the archive below keeps its left/right alternation.
+    side: "right",
+    // The broadcast view: high above the 2026 field's long side, with the
+    // auto replay running on it. lookAt is shifted +X so the field sits left
+    // of the card.
+    pos: [0, 0, 0],
+    focusOffset: [-3, 12, 16],
+    lookAt: [3, 0, 0],
+    // The 3D card plays an annotated clip of Chezy Champs qual 28, the scouted
+    // match with the best robot ID (98.6%) and fuel closest to our scouts.
+    image: "/video/autoscout-qm28-poster.webp",
+    video: "/video/autoscout-qm28.mp4",
+    // The render stacks the broadcast (960×540) over a field-map panel (960×280).
+    mediaAspect: 960 / 820,
+    // On the auto-scout camera's line of sight to the left half of the screen
+    // (clear of the text card), pulled about halfway toward that camera and
+    // shrunk to match, so it looks the same from here but sits higher in the
+    // intro view, above the "hi, i'm bruce." title instead of behind it.
+    cardPos: [-3.68, 9.57, 12.05],
+    cardScale: 0.48,
+    cardRotY: -0.04,
+    cardRotX: -0.59,
   },
   {
     id: "desmos",
-    index: "07",
+    index: "08",
     label: "Desmos lab · Side projects",
     title: "Software in a graphing calculator",
     desc: "desmos is a graphing calculator built for parabolas. i use it to build games, physics sims, and a neural net. there are no loops, no if-statements, and no variables, so everything turns into recursion, piecewise functions, and lists. click any graph to run it live.",
-    tags: ["2025 — Present"],
-    stats: [
-      ["12", "graphs"],
-      ["9.5k", "weights in the net"],
-      ["0", "for-loops"],
-    ],
-    year: "2025 — Present",
+    tags: ["since 2025"],
+    stats: [],
+    year: "since 2025",
     cta: null,
     // Camera rises above the archive corridor and looks out at the floating
     // desmos panes (SCREENSHOT_PANES) before dropping down to the archive gate.
@@ -476,11 +518,11 @@ export const PROJECTS = [
   },
   {
     id: "archive",
-    index: "08",
+    index: "09",
     label: "Archive · Other works",
     title: "A BUNCH of other things",
     desc: "Going back in time through Hackathon wins, side experiments, Unity games from middle school onward, and the projects that taught me how to ship. Keep scrolling to walk through them.",
-    tags: ["2021 — Present"],
+    tags: ["since 2021"],
     year: "",
     cta: null,
     pos: [0, 0, -30],
