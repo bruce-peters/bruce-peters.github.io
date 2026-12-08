@@ -1,4 +1,14 @@
 {
+  "icxdt4o6gz": {
+    "expressions": 136,
+    "chars": 53519,
+    "strip": [
+      "L_{ayernorm}\\left(L\\right)=\\left[y_{list}\\left[k\\right]\\cdot\\frac{L\\left[l_{etterembeddinglength}\\left(i-1\\right)+k\\right]-\\operatorname{mean}\\left(i_{ndexlayer}\\left(L,i\\right)\\right)}{\\sqrt{\\operatorname{mean}\\left(\\left(i_{ndexlayer}\\left(L,i\\right)-\\operatorname{mean}\\left(i_{ndexlayer}\\left(L,i\\right)\\right)\\right)^{2}\\right)+0.00001}}+\\beta_{list}\\left[k\\right]\\operatorname{for}k=\\left[1...l_{etterembeddinglength}\\right],i=\\left[1...\\frac{L.\\operatorname{length}}{l_{etterembeddinglength}}\\right]\\right]",
+      "g_{etletteremb}\\left(l_{etterid}\\right)=l_{etterembeddings}\\left[l_{etterid}\\cdot l_{etterembeddinglength}+1...\\left(l_{etterid}+1\\right)\\cdot l_{etterembeddinglength}\\right]",
+      "g_{etpositionalembedding}\\left(i\\right)=p_{ositionalembeddings}\\left[\\left(i-1\\right)\\cdot l_{etterembeddinglength}+1...\\left(i\\right)\\cdot l_{etterembeddinglength}\\right]",
+      "g_{ettokenembedding}\\left(l_{etterid},i,k\\right)=g_{etletteremb}\\left(l_{etterid}\\right)\\left[k\\right]+g_{etpositionalembedding}\\left(i\\right)\\left[k\\right]"
+    ]
+  },
   "ieebmdwnna": {
     "expressions": 74,
     "chars": 278930,

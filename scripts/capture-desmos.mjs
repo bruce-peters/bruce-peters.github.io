@@ -20,7 +20,7 @@ const HEADER = 46 // desmos.com top bar above the graph paper
 // `bounds` sets the viewport outright, `exprs` overrides expressions by id
 // (only in this headless copy), and `runMs` is how long the ticker plays.
 const TWEAKS = {
-  'neural-net': { runMs: 8000 },
+  transformer: { bounds: { left: -1, right: 31, bottom: -9.7, top: 11.6 } },
   boids: { zoom: 1.5 },
   kinematics: { zoom: 0.6 },
   'cube-game': { zoom: 0.75 },

@@ -69,7 +69,7 @@ export const SCREENSHOT_PANES = [
     speed: 0.4,
   },
   {
-    src: "/screenshots/desmos/neural-net.webp",
+    src: "/screenshots/desmos/transformer.webp",
     aspect: 1.5,
     pos: [-8.5, 14.5, -42],
     rotY: 0.35,
@@ -503,7 +503,7 @@ export const PROJECTS = [
     index: "08",
     label: "Desmos lab · Side projects",
     title: "Software in a graphing calculator",
-    desc: "desmos is a graphing calculator built for parabolas. i use it to build games, physics sims, and a neural net. there are no loops, no if-statements, and no variables, so everything turns into recursion, piecewise functions, and lists. click any graph to run it live.",
+    desc: "desmos is a graphing calculator built for parabolas. i use it to build games, physics sims, a neural net, and a transformer. there are no loops, no if-statements, and no variables, so everything turns into recursion, piecewise functions, and lists. click any graph to run it live.",
     tags: ["since 2025"],
     stats: [],
     year: "since 2025",

@@ -106,7 +106,7 @@ function summarize(state) {
     }
   }
 
-  // Stored data (the neural net's weight arrays run to 265k characters) would
+  // Stored data (the transformer's weight arrays run to 265k characters) would
   // bloat the bundle and can't be read on screen anyway: drop any string over
   // MAX_LATEX from the list and count it in `omitted`. Counts stay uncapped.
   const kept = list.filter((l) => l.length <= MAX_LATEX);

@@ -6,8 +6,8 @@ import FormulaStrip from './FormulaStrip.jsx'
 import DESMOS_STRIPS from '../data/desmos-strip.json'
 
 // The "desmos lab" node: header plus a grid of graph tiles. The featured graph
-// (Neural Net) takes a 2×2 block, which fills the grid exactly at 3 columns
-// (md) and 5 columns (lg). Clicking a tile opens the live graph in a modal.
+// (Transformer) takes a 2×2 block, which fills the grid exactly at 4 columns
+// (md and up). Clicking a tile opens the live graph in a modal.
 export default function DesmosLab({ project }) {
   const [ref, inView] = useInView({ threshold: 0.08 })
   const [openSlug, setOpenSlug] = useState(null)
@@ -56,7 +56,7 @@ export default function DesmosLab({ project }) {
       </div>
 
       {/* Grid */}
-      <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-3">
+      <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
         {DESMOS_GRAPHS.map((g, i) => (
           <GraphTile
             key={g.slug}

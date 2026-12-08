@@ -7,6 +7,17 @@
 // `featured` gets the big 2×2 tile.
 export const DESMOS_GRAPHS = [
   {
+    slug: "transformer",
+    title: "Transformer",
+    kind: "calculator",
+    id: "icxdt4o6gz",
+    blurb:
+      "a tiny character-level gpt. it reads the last 8 letters, runs one block of masked self-attention and an mlp, then samples the next letter. all 4.2k weights live in desmos lists, and every matrix multiply is written out by hand.",
+    tag: "gpt · 4.2k weights",
+    year: "2026",
+    featured: true,
+  },
+  {
     slug: "neural-net",
     title: "Neural Net",
     kind: "calculator",
@@ -15,7 +26,6 @@ export const DESMOS_GRAPHS = [
       "draw a digit on a 16×16 grid and it tells you what you wrote. a 256 → 32 → 24 → 16 → 10 network trained on mnist, with all 9.5k weights stored as desmos lists and the forward pass written as plain math.",
     tag: "mlp · 9.5k weights",
     year: "2026",
-    featured: true,
   },
   {
     slug: "tetris",
